@@ -9,20 +9,20 @@
   <link rel="apple-touch-icon" href="images/app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/webflow-style.css" />
   <style>
-    :root{--pink:#fd6579;--pink-light:#ff8fa0;--bg:#f3f2f8;--text-dark:#1f1730;--text-mid:#6c6778;--grad:linear-gradient(135deg,#fd6579 0%,#ff8fa0 100%);}
+    :root{--pink:#7468c8;--pink-light:#9a90d8;--bg:#f6f6fb;--text-dark:#17191e;--text-mid:#6e727b;--grad:#7468c8;}
     /* Navbar */
-    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(253,101,121,.07)!important;border-bottom:1px solid rgba(253,101,121,.09)!important;font-family:'Plus Jakarta Sans','Inter',sans-serif!important;}
+    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(116,104,200,.07)!important;border-bottom:1px solid rgba(116,104,200,.09)!important;font-family:'Inter',sans-serif!important;}
     /* Brand */
     .brand{text-decoration:none!important;display:flex!important;align-items:center!important;}
     .brand-text{font-size:1.35rem!important;font-weight:800!important;background:var(--grad)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;letter-spacing:-.5px!important;}
     /* Nav links */
-    .w-nav-link{font-family:'Plus Jakarta Sans','Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
-    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(253,101,121,.06)!important;}
+    .w-nav-link{font-family:'Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
+    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(116,104,200,.06)!important;}
     /* Coming Soon button */
-    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(253,101,121,.35)!important;border:none!important;}
+    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(116,104,200,.35)!important;border:none!important;}
 
 
     /* Brand in top-left corner */
@@ -37,40 +37,40 @@
     @media screen and (max-width:991px){
       .navbar.nav-open .w-nav-menu{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
         position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 5% 18px;
-        box-shadow:0 12px 24px rgba(31,23,48,.08);}
+        box-shadow:0 12px 24px rgba(20,22,28,.08);}
       .navbar.nav-open .w-nav-menu .w-nav-link{display:block;}
       .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
-      .navbar.nav-open .w-nav-button{background:rgba(253,101,121,.08);border-radius:8px;}
+      .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
     }
   </style>
   <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
 <style>
   :root {
-    --pink:      #fd6579;
-    --pink-light:#ff8fa0;
-    --bg:        #f3f2f8;
-    --text-dark: #1f1730;
-    --text-mid:  #6c6778;
-    --text-light:#a09aaa;
-    --grad:      linear-gradient(135deg,#fd6579 0%,#ff8fa0 100%);
-    --shadow:    0 4px 20px rgba(253,101,121,.14);
+    --pink:      #7468c8;
+    --pink-light:#9a90d8;
+    --bg:        #f6f6fb;
+    --text-dark: #17191e;
+    --text-mid:  #6e727b;
+    --text-light:#9a9ea6;
+    --grad:      #7468c8;
+    --shadow:    0 4px 20px rgba(116,104,200,.14);
     --r:         14px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Plus Jakarta Sans','Inter',sans-serif;background:var(--bg);color:var(--text-dark);}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text-dark);}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
   @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
   /* HOME LAYOUT */
   html,body{height:100%;}
-  body{background:#fdf7f9;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+  body{background:#f6f6fb;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
   body > .navbar,body > .page-footer{flex-shrink:0;}
   .home-wrap{
     position:relative;overflow:hidden;isolation:isolate;
     flex:1 1 auto;min-height:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:2vh 5% 9vh;
-    background:radial-gradient(ellipse at 50% 35%,#fffafc 0%,#fdf2f5 70%);
+    background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#efeff8 70%);
   }
   .hero-content{position:relative;z-index:2;max-width:760px;}
 
@@ -85,20 +85,68 @@
     display:inline-flex;align-items:center;justify-content:center;
     background:var(--grad);color:#fff;padding:clamp(11px,2vh,16px) 48px;border-radius:50px;
     font-weight:700;font-size:1.05rem;border:none;cursor:pointer;font-family:inherit;
-    box-shadow:0 12px 30px rgba(253,101,121,.32);transition:transform .2s,box-shadow .2s;
+    box-shadow:0 12px 30px rgba(116,104,200,.32);transition:transform .2s,box-shadow .2s;
     text-decoration:none;
   }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(253,101,121,.42);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(116,104,200,.42);}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
   .btn-quiet{display:inline-flex;align-items:center;justify-content:center;padding:clamp(11px,2vh,16px) 32px;border-radius:50px;
-    font-weight:700;font-size:1.05rem;color:var(--text-dark);background:#fff;border:2px solid rgba(31,23,48,.09);text-decoration:none;transition:border-color .2s;}
+    font-weight:700;font-size:1.05rem;color:var(--text-dark);background:#fff;border:2px solid rgba(20,22,28,.09);text-decoration:none;transition:border-color .2s;}
   .btn-quiet:hover{border-color:var(--pink);}
-  .hero-actions a:focus-visible{outline:3px solid #7c86d8;outline-offset:3px;}
+  .hero-actions a:focus-visible{outline:3px solid #9a90d8;outline-offset:3px;}
+
+
+  /* LAUNCH CARD */
+  .launch{margin:0 auto clamp(12px,3vh,26px);max-width:440px;background:#fff;border:1px solid rgba(116,104,200,.14);border-radius:20px;padding:clamp(14px,2.4vh,22px) 22px;box-shadow:0 10px 30px rgba(116,104,200,.12);text-align:center;}
+  .launch-pill{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--pink);background:rgba(116,104,200,.08);padding:5px 12px;border-radius:50px;margin-bottom:10px;}
+  .launch-pill i{width:8px;height:8px;border-radius:50%;background:#ef5f6f;animation:pulse 1.8s ease-in-out infinite;}
+  .launch-text{font-size:.95rem;line-height:1.45;color:var(--text-dark);margin-bottom:12px;}
+  .launch-count{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;color:var(--text-mid);margin-bottom:6px;}
+  .launch-count b{font-size:1.25rem;color:var(--text-dark);font-weight:800;}
+  .launch-bar{height:10px;border-radius:10px;background:#ececf6;overflow:hidden;}
+  .launch-bar span{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#7468c8,#ef5f6f);transition:width 1.2s ease;}
+  .launch-note{font-size:.78rem;color:var(--text-light);margin-top:10px;}
+  .btn-quiet{cursor:pointer;font-family:inherit;}
+  .is-open .launch{display:none;}
+  .copied{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#17191e;color:#fff;padding:10px 18px;border-radius:50px;font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:200;}
+  .copied.show{opacity:1;}
+  body:not(.is-open) .hero-sub{display:none;}
+  body:not(.is-open) .wordmark{margin-bottom:clamp(10px,3vh,32px);}
+  @media(max-height:900px){body:not(.is-open) .logo-mark{display:none;}}
+  body{overflow-y:auto;}
+  .home-wrap{justify-content:safe center;}
+
+
+  /* EARLY-BIRD VIP */
+  .vipbox{margin:0 auto clamp(12px,3vh,26px);max-width:440px;text-align:left;border-radius:20px;padding:16px 20px;background:linear-gradient(135deg,#fff8e6,#fdebc8);border:1px solid #f1d28a;box-shadow:0 10px 30px rgba(186,117,23,.15);}
+  .vip-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .vip-badge{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#e0a526,#ba7517);padding:4px 10px;border-radius:50px;}
+  .vip-title{font-size:1.02rem;font-weight:800;color:#412402;line-height:1.3;}
+  .vip-title em{font-style:normal;color:#ba7517;}
+  .vip-left{display:flex;align-items:center;gap:10px;margin:8px 0 10px;font-size:.85rem;color:#633806;}
+  .vip-left b{font-size:1.05rem;color:#412402;}
+  .vip-bar{flex:1;height:7px;border-radius:7px;background:rgba(186,117,23,.18);overflow:hidden;}
+  .vip-bar span{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#e0a526,#ba7517);transition:width 1.2s ease;}
+  .vip-perks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;}
+  .vip-perks li{font-size:.84rem;color:#633806;display:flex;align-items:center;gap:6px;line-height:1.3;}
+  .vip-perks li::before{content:"★";color:#ba7517;font-size:.8rem;}
+  @media(max-width:380px){.vip-perks{grid-template-columns:1fr;}}
+
+  .vip-badge{white-space:nowrap;flex:none;}
+  .launch-grid{max-width:440px;margin:0 auto;}
+  .launch-grid .launch,.launch-grid .vipbox{max-width:none;}
+  @media(min-width:900px){
+    .launch-grid{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;margin-bottom:clamp(12px,3vh,26px);}
+    .launch-grid .launch,.launch-grid .vipbox{margin:0;}
+    .launch-grid .vipbox{display:flex;flex-direction:column;justify-content:center;}
+  }
+  body:not(.is-open){height:auto;min-height:100dvh;}
+  body:not(.is-open) .home-wrap{flex:1 0 auto;overflow:visible;padding-bottom:40px;}
 
   /* BACKGROUND DECOR */
   .bg-waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;z-index:0;pointer-events:none;}
   .bg-line{position:absolute;top:6%;right:-6%;width:min(46vw,620px);height:auto;z-index:0;pointer-events:none;opacity:.9;}
-  .float-heart{position:absolute;z-index:1;color:#f7a9b6;opacity:.75;animation:floatY 4s ease-in-out infinite;pointer-events:none;}
+  .float-heart{position:absolute;z-index:1;color:#c4c4dc;opacity:.75;animation:floatY 4s ease-in-out infinite;pointer-events:none;}
   .float-heart svg{display:block;width:100%;height:auto;}
   .fh1{width:34px;top:30%;left:18%;}
   .fh2{width:30px;top:66%;right:20%;animation-delay:-2s;}
@@ -107,7 +155,7 @@
   /* FOOTER */
   .page-footer{
     text-align:center;font-size:.74rem;color:var(--text-light);
-    padding:10px 5%;background:#fbe9ee;position:relative;
+    padding:10px 5%;background:#eeeef9;position:relative;
   }
   .page-footer a{color:var(--pink);text-decoration:none;}
 
@@ -119,9 +167,10 @@
     .btn-primary{padding:clamp(11px,1.8vh,14px) 40px;}
   }
   @media(max-height:480px){body{height:auto;min-height:100vh;overflow:auto;}.home-wrap{padding:24px 5% 70px;}}
+  @media(max-height:700px){body:not(.is-open){height:auto;min-height:100dvh;}body:not(.is-open) .home-wrap{flex:1 0 auto;padding-bottom:40px;}}
   @media(prefers-reduced-motion:reduce){.logo-mark,.float-heart{animation:none;}}
   .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
-  .page-footer .pf-link:hover{color:#fd6579!important;}
+  .page-footer .pf-link:hover{color:#ef5f6f!important;}
 </style>
 </head>
 <body class="body">
@@ -131,11 +180,13 @@
     <a href="index.html" class="brand w-nav-brand" aria-label="HeartOnMe home"><span class="brand-text">HeartOnMe</span></a>
     <nav role="navigation" class="nav-menu w-nav-menu">
 			<a href="index.html" class="nav-link w-nav-link active" aria-current="page">Home</a>
+			<a href="web-app.html" class="nav-link-6 w-nav-link">Web App</a>
+			<a href="how-it-works.html" class="nav-link-7 w-nav-link">How it works</a>
 			<a href="about.html" class="nav-link-2 w-nav-link">About</a>
       <a href="contact.html" class="nav-link-3 w-nav-link">Contact</a>
 			<a href="help.html" class="nav-link-4 w-nav-link">Help</a>
 			<a href="age-policy.html" class="nav-link-5 w-nav-link">Age Policy</a>
-			<a href="contact.html" class="button w-button">Get in touch</a>
+			<a href="app/" class="button w-button" id="navBtn">Join now</a>
 		</nav>
     <div class="menu-button w-nav-button">
       <div class="icon-2 w-icon-nav-menu"></div>
@@ -145,13 +196,13 @@
 
 <main class="home-wrap">
     <svg class="bg-line" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <path d="M560 40C430-10 300 60 330 190c18 78 120 96 160 170 46 86-20 190-150 220" stroke="#f6c9d2" stroke-width="2"/>
-      <path d="M600 120C500 90 420 150 440 240c14 64 90 90 110 150" stroke="#f9dbe1" stroke-width="2"/>
+      <path d="M560 40C430-10 300 60 330 190c18 78 120 96 160 170 46 86-20 190-150 220" stroke="#d8d8ea" stroke-width="2"/>
+      <path d="M600 120C500 90 420 150 440 240c14 64 90 90 110 150" stroke="#e3e3f0" stroke-width="2"/>
     </svg>
     <svg class="bg-waves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 120C240 40 420 150 720 210s520 20 720-60V400H0z" fill="#fbe3e9"/>
-      <path d="M0 230C260 170 470 300 760 300s470-90 680-70V400H0z" fill="#f9d5de"/>
-      <path d="M0 320c300-50 520 40 820 30s420-60 620-40V400H0z" fill="#fbe9ee"/>
+      <path d="M0 120C240 40 420 150 720 210s520 20 720-60V400H0z" fill="#e8e8f6"/>
+      <path d="M0 230C260 170 470 300 760 300s470-90 680-70V400H0z" fill="#e3e3f0"/>
+      <path d="M0 320c300-50 520 40 820 30s420-60 620-40V400H0z" fill="#eeeef9"/>
     </svg>
     <span class="float-heart fh1"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M12 21s-8.5-5.2-10.6-10.4C-.1 6.6 2.3 2 6.6 2 9 2 10.9 3.4 12 5.2 13.1 3.4 15 2 17.4 2c4.3 0 6.7 4.6 5.2 8.6C20.5 15.8 12 21 12 21z"/></svg></span>
     <span class="float-heart fh2"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M12 21s-8.5-5.2-10.6-10.4C-.1 6.6 2.3 2 6.6 2 9 2 10.9 3.4 12 5.2 13.1 3.4 15 2 17.4 2c4.3 0 6.7 4.6 5.2 8.6C20.5 15.8 12 21 12 21z"/></svg></span>
@@ -160,18 +211,42 @@
     <div class="hero-content">
       <svg class="logo-mark" viewBox="0 0 120 100" fill="none" role="img" aria-label="HeartOnMe logo">
         <defs>
-          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd6579"/><stop offset="1" stop-color="#ff8fa0"/></linearGradient>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5f6f"/><stop offset="1" stop-color="#ef5f6f"/></linearGradient>
         </defs>
         <path d="M60 90C24 66 9 48 9 31 9 17 20 7 33 7c11 0 20 7 27 18" stroke="url(#lg1)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M60 25c7-11 16-18 27-18 13 0 24 10 24 24 0 17-15 35-51 59" stroke="url(#lg1)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
       </svg>
       <div class="wordmark">Heart<span>OnMe</span></div>
       <h1>Your Heart, Your Pace.<span class="hl">Meet on Your Terms.</span></h1>
-      <p class="hero-sub">Meet in real life, create genuine connections and make every date count.</p>
-      <div class="hero-actions">
-        <a href="help.html" class="btn-primary">See how it works</a>
-        <a href="about.html" class="btn-quiet">About us</a>
+      <p class="hero-sub">Hear their voice, meet in real life and make every date count. Every profile has a 15-second voice answer.</p>
+      <div class="launch-grid">
+      <div class="launch" id="launch">
+        <div class="launch-pill"><i></i>Opening soon</div>
+        <p class="launch-text">HeartOnMe opens as soon as <b id="goal">300</b> people have joined. Create your profile today and be among the first.</p>
+        <div id="counter" hidden>
+          <div class="launch-count"><span><b id="joined">0</b> joined</span><span id="left"></span></div>
+          <div class="launch-bar"><span id="bar"></span></div>
+        </div>
+        <p class="launch-note">We'll notify you the moment we open.</p>
       </div>
+      <div class="vipbox" id="vipbox">
+        <div class="vip-top"><span class="vip-badge">★ VIP</span><span class="vip-title">The first 300 get <em>a week of VIP free</em></span></div>
+        <div class="vip-left" id="vipLeftRow" hidden><span><b id="vipLeft">300</b> places left</span><span class="vip-bar"><span id="vipBar"></span></span></div>
+        <ul class="vip-perks">
+          <li>See who liked you</li>
+          <li>Unlimited likes</li>
+          <li>20 AI replies a day</li>
+          <li>More filters</li>
+          <li>Rewind a profile</li>
+          <li>Unmatch alerts</li>
+        </ul>
+      </div>
+      </div>
+      <div class="hero-actions">
+        <a href="app/" class="btn-primary" id="mainBtn">Join now, it's free</a>
+        <button type="button" class="btn-quiet" id="inviteBtn">Invite a friend</button>
+      </div>
+      <div class="copied" id="copied">Link copied 💛</div>
     </div>
   </main>
   <div class="page-footer"><a class="pf-link" href="privacy.html">Privacy Policy</a> · <a class="pf-link" href="age-policy.html">Age Policy</a><br>© 2026 HeartOnMe. All Rights Reserved.</div>
@@ -184,6 +259,48 @@
     function t(){var o=nav.classList.toggle('nav-open');btn.setAttribute('aria-expanded',o);}
     btn.addEventListener('click',t);
     btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+  })();
+</script>
+<script>
+  // Launch counter: reads the public document public/launch (kept up to date by the
+  // updateLaunchStats function). If it can't be read, the card shows without numbers.
+  (function(){
+    var URL='https://firestore.googleapis.com/v1/projects/heartonme-ce5bf/databases/(default)/documents/public/launch';
+    function num(f){return f?Number(f.integerValue||f.doubleValue||0):0;}
+    fetch(URL).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var f=d.fields||{}, city=(f.members&&f.members.mapValue&&f.members.mapValue.fields)||{};
+      // Early-bird VIP: "127 places left"; the box disappears when all places are gone.
+      var ev=(f.earlyVip&&f.earlyVip.mapValue&&f.earlyVip.mapValue.fields)||{};
+      var places=num(ev.places)||300, given=num(ev.given), vipLeft=Math.max(places-given,0);
+      if(!vipLeft){document.getElementById('vipbox').hidden=true;}
+      else{
+        document.getElementById('vipLeft').textContent=vipLeft;
+        document.getElementById('vipLeftRow').hidden=false;
+        requestAnimationFrame(function(){document.getElementById('vipBar').style.width=Math.min(100,vipLeft/places*100)+'%';});
+      }
+      if(f.open&&f.open.booleanValue){
+        document.body.classList.add('is-open');
+        document.getElementById('mainBtn').textContent='Open the web app';
+        document.getElementById('navBtn').textContent='Open Web App';
+        return;
+      }
+      // "Joined" = new accounts since the early-VIP counter started (server_config → public/launch.earlyVip.given).
+      // It leaves out test profiles and old test accounts. Falls back to members.total if it isn't there yet.
+      var goal=num(f.goal)||300, joined=f.earlyVip ? num(ev.given) : num(city.total);
+      document.getElementById('goal').textContent=goal;
+      document.getElementById('joined').textContent=joined;
+      var left=Math.max(goal-joined,0);
+      document.getElementById('left').textContent=left?left+' to go':'Opening very soon!';
+      document.getElementById('counter').hidden=false;
+      requestAnimationFrame(function(){document.getElementById('bar').style.width=Math.min(100,joined/goal*100)+'%';});
+    }).catch(function(){});
+
+    document.getElementById('inviteBtn').addEventListener('click',function(){
+      var data={title:'HeartOnMe',text:'HeartOnMe is opening soon. Join with me so we open sooner 💛',url:'https://heartonme.com/'};
+      if(navigator.share){navigator.share(data).catch(function(){});return;}
+      var done=function(){var c=document.getElementById('copied');c.classList.add('show');setTimeout(function(){c.classList.remove('show');},1800);};
+      if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+data.url).then(done,function(){});}
+    });
   })();
 </script>
 </body>

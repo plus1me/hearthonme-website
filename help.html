@@ -9,20 +9,20 @@
   <link rel="apple-touch-icon" href="images/app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/webflow-style.css" />
   <style>
-    :root{--pink:#fd6579;--pink-light:#ff8fa0;--bg:#f3f2f8;--text-dark:#1f1730;--text-mid:#6c6778;--grad:linear-gradient(135deg,#fd6579 0%,#ff8fa0 100%);}
+    :root{--pink:#7468c8;--pink-light:#9a90d8;--bg:#f6f6fb;--text-dark:#17191e;--text-mid:#6e727b;--grad:#7468c8;}
     /* Navbar */
-    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(253,101,121,.07)!important;border-bottom:1px solid rgba(253,101,121,.09)!important;font-family:'Plus Jakarta Sans','Inter',sans-serif!important;}
+    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(116,104,200,.07)!important;border-bottom:1px solid rgba(116,104,200,.09)!important;font-family:'Inter',sans-serif!important;}
     /* Brand */
     .brand{text-decoration:none!important;display:flex!important;align-items:center!important;}
     .brand-text{font-size:1.35rem!important;font-weight:800!important;background:var(--grad)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;letter-spacing:-.5px!important;}
     /* Nav links */
-    .w-nav-link{font-family:'Plus Jakarta Sans','Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
-    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(253,101,121,.06)!important;}
+    .w-nav-link{font-family:'Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
+    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(116,104,200,.06)!important;}
     /* Coming Soon button */
-    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(253,101,121,.35)!important;border:none!important;}
+    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(116,104,200,.35)!important;border:none!important;}
 
 
     /* Brand in top-left corner */
@@ -37,26 +37,26 @@
     @media screen and (max-width:991px){
       .navbar.nav-open .w-nav-menu{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
         position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 5% 18px;
-        box-shadow:0 12px 24px rgba(31,23,48,.08);}
+        box-shadow:0 12px 24px rgba(20,22,28,.08);}
       .navbar.nav-open .w-nav-menu .w-nav-link{display:block;}
       .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
-      .navbar.nav-open .w-nav-button{background:rgba(253,101,121,.08);border-radius:8px;}
+      .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
     }
   </style>
   <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
 <style>
   :root {
-    --pink:      #fd6579;
-    --pink-light:#ff8fa0;
-    --bg:        #f3f2f8;
-    --text-dark: #1f1730;
-    --text-mid:  #6c6778;
-    --text-light:#a09aaa;
-    --grad:      linear-gradient(135deg,#fd6579 0%,#ff8fa0 100%);
+    --pink:      #7468c8;
+    --pink-light:#9a90d8;
+    --bg:        #f6f6fb;
+    --text-dark: #17191e;
+    --text-mid:  #6e727b;
+    --text-light:#9a9ea6;
+    --grad:      #7468c8;
     --r:         14px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Plus Jakarta Sans','Inter',sans-serif!important;background:var(--bg)!important;color:var(--text-dark)!important;}
+  body{font-family:'Inter',sans-serif!important;background:var(--bg)!important;color:var(--text-dark)!important;}
 
   .faq-page{
     padding:120px 5% 60px!important;
@@ -85,8 +85,8 @@
     border:1.5px solid rgba(0,0,0,.08)!important;
     transition:border-color .3s!important;
   }
-  .faq-item:hover{border-color:rgba(253,101,121,.3)!important;}
-  .faq-item.open{border-color:var(--pink)!important;box-shadow:0 4px 20px rgba(253,101,121,.15)!important;}
+  .faq-item:hover{border-color:rgba(116,104,200,.3)!important;}
+  .faq-item.open{border-color:var(--pink)!important;box-shadow:0 4px 20px rgba(116,104,200,.15)!important;}
   .faq-q{
     display:flex!important;align-items:center!important;justify-content:space-between!important;
     padding:18px 22px!important;cursor:pointer!important;gap:16px!important;user-select:none!important;
@@ -114,11 +114,11 @@
   /* Footer */
   .page-footer{
     text-align:center!important;font-size:.78rem!important;color:var(--text-light)!important;
-    padding:16px 5%!important;border-top:1px solid rgba(253,101,121,.07)!important;
+    padding:16px 5%!important;border-top:1px solid rgba(116,104,200,.07)!important;
     background:var(--bg)!important;margin-top:16px!important;
   }
   .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
-  .page-footer .pf-link:hover{color:#fd6579!important;}
+  .page-footer .pf-link:hover{color:#ef5f6f!important;}
 </style>
 </head>
 <body class="body">
@@ -128,11 +128,13 @@
     <a href="index.html" class="brand w-nav-brand" aria-label="HeartOnMe home"><span class="brand-text">HeartOnMe</span></a>
     <nav role="navigation" class="nav-menu w-nav-menu">
 			<a href="index.html" class="nav-link w-nav-link">Home</a>
+			<a href="web-app.html" class="nav-link-6 w-nav-link">Web App</a>
+			<a href="how-it-works.html" class="nav-link-7 w-nav-link">How it works</a>
 			<a href="about.html" class="nav-link-2 w-nav-link">About</a>
       <a href="contact.html" class="nav-link-3 w-nav-link">Contact</a>
 			<a href="help.html" class="nav-link-4 w-nav-link active" aria-current="page">Help</a>
 			<a href="age-policy.html" class="nav-link-5 w-nav-link">Age Policy</a>
-			<a href="contact.html" class="button w-button">Get in touch</a>
+			<a href="app/" class="button w-button">Open Web App</a>
 		</nav>
     <div class="menu-button w-nav-button">
       <div class="icon-2 w-icon-nav-menu"></div>
@@ -143,12 +145,20 @@
 <div class="faq-page">
     <h2 class="faq-title">Frequently Asked <span>Questions</span></h2>
 
-    <div class="faq-item" id="hearts">
+    <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
         <h3>Is HeartOnMe free to use?</h3>
         <span class="faq-toggle">+</span>
       </div>
-      <div class="faq-a">Yes, everything is free. Your new account starts with 3 hearts: creating a date costs 1 heart per person, and you can give a match more hearts if you have some left. When you close a date with your match's HoM code, you receive the hearts they gave you. Close 2 dates successfully and you become VIP for a month (unlimited swipes, more messages) and get 10 more hearts. <a href="help.html#hearts">How hearts work</a></div>
+      <div class="faq-a">Yes, everything is free. Your new account starts with 3 date credits: creating a date uses 1 credit, and you can gift your match extra credits. When you meet and close the date with your HoM codes, you receive everything your match put into the date. Every closed date gives you 1 week of VIP, and every 2nd closed date a bonus credit. <a href="how-it-works.html#rewards">How rewards work</a></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h3>Why does every profile have a voice prompt?</h3>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Recording a voice prompt is part of signing up. You choose a question, such as "My perfect Sunday…", and answer it in up to 15 seconds. Hearing someone's voice shows their personality better than text and makes fake profiles harder. You can listen back before saving, and replace your answer any time in My profile → Voice prompt. Allow microphone access when the app asks.</div>
     </div>
 
     <div class="faq-item">
@@ -164,7 +174,7 @@
         <h3>How does the app ensure privacy and safety?</h3>
         <span class="faq-toggle">+</span>
       </div>
-      <div class="faq-a">We use secure technology and offer privacy controls, including profile visibility settings and identity verification.</div>
+      <div class="faq-a">Your ratings are private – your match sees them only after you match. Every profile has a phone-verified account and a voice prompt, profile photos must show a face, and you can block, unmatch or report anyone in the Safety Center. Dates take place in public cafés, bars or restaurants.</div>
     </div>
 
     <div class="faq-item">
@@ -172,7 +182,7 @@
         <h3>Can I use the app internationally?</h3>
         <span class="faq-toggle">+</span>
       </div>
-      <div class="faq-a">Yes, HeartOnMe is available in multiple regions, so you can connect with people wherever you go.</div>
+      <div class="faq-a">You can sign up with a phone number from any EU country or Türkiye. The app is available in English, German and Turkish.</div>
     </div>
 
     <div class="faq-item">
@@ -181,6 +191,38 @@
         <span class="faq-toggle">+</span>
       </div>
       <div class="faq-a">We take safety seriously — simply report any inappropriate behavior through the app, and our team will address it promptly.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h3>How can AI help me in the chat?</h3>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">In the chat, tap the golden <b>✨ AI reply</b> button: the AI reads your conversation and writes four replies that answer what your match just said, in your language. Above the replies you can choose a style – <b>Mixed</b> (one of each), <b>Playful</b>, <b>Warm</b>, <b>Flirty</b>, <b>Romantic</b>, <b>Short</b> or <b>Curious</b> – and tap <b>New AI suggestions</b> for four more in that style. New ones are added on top and the earlier ones stay, so you can choose from all of them; your style is remembered. Pick one of the Quick messages and the button changes to <b>✨ AI rewrite</b>: the AI rewrites that message in four styles, so it sounds more like you. AI suggestions are marked with a purple <b>AI</b> badge, and nothing is sent until you choose one. Basic members get 5 suggestion rounds a day, VIP members 20. <a href="how-it-works.html#ai-chat">See how it works</a></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h3>How do I see who liked me?</h3>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">When someone likes you before you've liked them, a card <b>"… people liked you"</b> appears at the top of <b>Matches</b>, and the Matches tab shows a red dot. Tap the card to see them <b>one at a time</b>; swipe or tap ‹ › to go to the next. <b>VIP members</b> see each person's photo, name, age and city: rate all 3 (Appearance, Personality, Lifestyle) like in Discover and tap <b>♥</b> for an instant match, or <b>✕</b> if they're not for you. Tap the photo for the full profile. <b>Basic members</b> see how many people liked them and the first 4 as blurred photos; if you like one of them in Discover, it's a match. Every date you close with HoM codes gives you 1 week of VIP. <a href="how-it-works.html#matches">See how it works</a></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h3>Which notifications will I get?</h3>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">All members get notifications for <b>new messages</b>, <b>new matches</b>, <b>a date created for you</b>, <b>a date cancelled by your match</b> and <b>"Someone liked you"</b> (at most once a day, never between 22:00 and 8:00). VIP members also see the person's name in the "liked you" notification and get one when a match unmatches them. You can turn each notification on or off in <b>Settings → Notifications</b>. On Android, allow notifications for HeartOnMe; in the web app, switch on "Notifications in this browser".</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h3>Why should I give credits to my match?</h3>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Giving credits is a friendly signal that you're serious about meeting. On a waiting or confirmed date, tap the left heart to gift your match extra credits. Your match sees the gift right away – but receives it only when you meet and close the date by swapping your HoM codes. So a gift gives them one more good reason to show up and ask you for your code at the table. If the date is cancelled in time or your match doesn't come, your gifted credits come back to you. <a href="how-it-works.html#gift">See how it works</a></div>
     </div>
   </div>
 
