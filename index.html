@@ -196,11 +196,11 @@
     .hero-content > h1{font-size:clamp(1.7rem,min(3vw,5vh),2.6rem)!important;}
   }
   @media(min-width:1000px){
-    .launch-grid .launch{display:flex!important;align-items:center;gap:18px;max-width:560px!important;}
-    .launch-grid .launch .launch-pill{margin:0!important;flex:none;}
-    .launch-grid .launch #counter{flex:1;min-width:0;}
-    .launch-grid .launch .launch-count{margin-bottom:4px;}
-    .launch-grid .launch .launch-bar{background:#dddbee;height:8px;}
+    .launch-grid .launch{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center;max-width:620px!important;}
+    .launch-grid .launch .launch-pill{margin:0!important;grid-column:1;grid-row:1;}
+    .launch-grid .launch #counter:not([hidden]){display:contents;}
+    .launch-grid .launch .launch-bar{grid-column:2;grid-row:1;background:#dddbee;height:8px;}
+    .launch-grid .launch .launch-count{grid-column:3;grid-row:1;margin:0;gap:10px;white-space:nowrap;}
   }
   /* WHY HEARTONME (below the hero, the page scrolls) */
   html{overflow-x:hidden;}
