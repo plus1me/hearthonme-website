@@ -171,6 +171,45 @@
   @media(prefers-reduced-motion:reduce){.logo-mark,.float-heart{animation:none;}}
   .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
   .page-footer .pf-link:hover{color:#ef5f6f!important;}
+
+  /* WHY HEARTONME (below the hero, the page scrolls) */
+  html{overflow-x:hidden;}
+  body,body.is-open{height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important;}
+  .home-wrap{flex:1 0 auto!important;min-height:calc(100dvh - 64px);}
+  .why{background:#fff;padding:clamp(48px,8vh,88px) 5% clamp(56px,9vh,96px);}
+  .why-head{text-align:center;max-width:820px;margin:0 auto clamp(32px,5vh,52px);}
+  .why-kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);background:rgba(116,104,200,.08);padding:6px 14px;border-radius:50px;margin-bottom:14px;}
+  .why-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:0 auto;}
+  .why-card{background:#f6f6fb;border:1px solid rgba(116,104,200,.12);border-radius:24px;padding:28px 24px 26px;display:flex;flex-direction:column;text-align:left;}
+  .why-num{width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .why-card h3{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px;}
+  .why-card p{font-size:.98rem;line-height:1.5;color:var(--text-mid);margin-bottom:22px;}
+  .why-card p b{color:var(--text-dark);}
+  /* mini phone screens (drawn in HTML, dark like the app) */
+  .mini{margin-top:auto;background:#15161c;border-radius:20px;padding:16px;color:#e9e9f1;font-size:.82rem;line-height:1.35;box-shadow:0 14px 30px rgba(20,22,28,.18);}
+  .mini-bubble{background:#23242d;border:1px solid #30313c;border-radius:14px 14px 14px 4px;padding:9px 11px;margin-bottom:12px;max-width:92%;}
+  .mini-label{font-size:.7rem;color:#9a9ea6;margin-bottom:6px;}
+  .mini-ai{display:flex;gap:8px;align-items:flex-start;background:#262536;border-radius:10px;padding:8px 9px;margin-top:6px;}
+  .mini-ai.sel{background:#353258;outline:1px solid #7468c8;}
+  .mini-ai i{flex-shrink:0;font-style:normal;font-size:.62rem;font-weight:800;background:#7468c8;color:#fff;border-radius:5px;padding:2px 5px;margin-top:1px;}
+  .mini-date{display:flex;justify-content:space-between;align-items:center;background:#23242d;border-radius:12px;padding:10px 12px;margin-bottom:14px;}
+  .mini-date b{display:block;font-size:.88rem;}
+  .mini-date span{font-size:.72rem;color:#9a9ea6;}
+  .mini-date em{font-style:normal;font-size:.68rem;font-weight:700;color:#7fd8a8;background:rgba(127,216,168,.12);padding:3px 8px;border-radius:50px;}
+  .mini-code{display:flex;gap:6px;justify-content:center;margin:6px 0 12px;}
+  .mini-code span{width:34px;height:40px;border-radius:9px;background:#23242d;border:1px solid #3a3b48;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;}
+  .mini-code span.f{border-color:#7468c8;}
+  .mini-reward{text-align:center;font-weight:700;color:#ffd27a;background:rgba(255,210,122,.1);border-radius:10px;padding:8px;}
+  .mini-steps{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 2px 14px;}
+  .mini-step{flex:1;text-align:center;}
+  .mini-step div{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:#23242d;border:1px solid #3a3b48;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+  .mini-step span{font-size:.72rem;color:#c9cad6;font-weight:600;}
+  .mini-arrow{color:#7468c8;font-weight:800;padding-bottom:20px;}
+  .mini-vip{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#7468c8,#9a6fd0);border-radius:12px;padding:10px;font-weight:700;color:#fff;text-decoration:none;}
+  .mini-vip:hover{filter:brightness(1.08);}
+  .why-cta{text-align:center;margin-top:clamp(32px,5vh,48px);}
+  @media(max-width:900px){.why-grid{grid-template-columns:1fr;max-width:460px;}}
 </style>
 </head>
 <body class="body">
@@ -249,6 +288,53 @@
       <div class="copied" id="copied">Link copied 💛</div>
     </div>
   </main>
+
+  <section class="why" id="why" aria-labelledby="whyTitle">
+    <div class="why-head">
+      <span class="why-kicker">Why HeartOnMe</span>
+      <h2 id="whyTitle">Less chatting in circles. More real dates.</h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card">
+        <div class="why-num">1</div>
+        <h3>Tired of &ldquo;hey 👋&rdquo;?</h3>
+        <p>HeartOnMe writes replies that <b>actually answer</b> your match. You just pick one. No more silly copy-paste lines.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-bubble">When did you last try something totally new?</div>
+          <div class="mini-label">✨ AI replies for you</div>
+          <div class="mini-ai sel"><i>AI</i><span>Signing up here, honestly! What about you, what surprised you lately?</span></div>
+          <div class="mini-ai"><i>AI</i><span>Last month: salsa class. Two left feet, zero regrets 😄</span></div>
+        </div>
+      </article>
+      <article class="why-card">
+        <div class="why-num">2</div>
+        <h3>Dating apps reward chatting. We reward dates.</h3>
+        <p>Plan your date in the app. <b>Meet, confirm with your HOM code, get hearts.</b></p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-date"><div><b>Coffee date</b><span>Saturday · 15:00</span></div><em>Confirmed</em></div>
+          <div class="mini-label" style="text-align:center">Enter your HOM code</div>
+          <div class="mini-code"><span class="f">H</span><span class="f">O</span><span class="f">M</span><span class="f">•</span><span class="f">•</span><span>&nbsp;</span></div>
+          <div class="mini-reward">💛 Date done, you both earned hearts</div>
+        </div>
+      </article>
+      <article class="why-card">
+        <div class="why-num">3</div>
+        <h3>The 3-step date</h3>
+        <p>Send a heart to say hello, let AI help you talk, then meet and close the date with your HOM code.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-steps">
+            <div class="mini-step"><div>💛</div><span>Heart</span></div>
+            <span class="mini-arrow">→</span>
+            <div class="mini-step"><div>✨</div><span>AI chat</span></div>
+            <span class="mini-arrow">→</span>
+            <div class="mini-step"><div>📍</div><span>HOM code</span></div>
+          </div>
+          <a class="mini-vip" href="app/">★ First 300 get a week of VIP free</a>
+        </div>
+      </article>
+    </div>
+    <div class="why-cta"><a href="app/" class="btn-primary">Join now, it's free</a></div>
+  </section>
   <div class="page-footer"><a class="pf-link" href="privacy.html">Privacy Policy</a> · <a class="pf-link" href="age-policy.html">Age Policy</a><br>© 2026 HeartOnMe. All Rights Reserved.</div>
 
 <script>
