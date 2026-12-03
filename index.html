@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HeartOnMe</title>
+  <title>HeartOnMe – Meet for real, get your heart back</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="images/app-icon.png" />
@@ -172,6 +172,14 @@
   .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
   .page-footer .pf-link:hover{color:#ef5f6f!important;}
 
+  h1 .gold{background:linear-gradient(90deg,#e0a526,#b97a12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em;}
+  h1 .nowrap{white-space:nowrap;}
+  h1 .hc-btn{position:relative;display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:rgba(239,95,111,.88);margin-left:.3em;vertical-align:-.16em;box-shadow:0 6px 16px rgba(239,95,111,.3);}
+  h1 .hc-btn svg{width:.62em;height:.62em;}
+  h1 .hc-btn b{position:absolute;top:-.18em;right:-.2em;width:.46em;height:.46em;border-radius:50%;background:#ef5f6f;border:.06em solid #fff;color:#fff;font-size:.4em;width:1.6em;height:1.6em;display:grid;place-items:center;font-weight:800;letter-spacing:0;line-height:1;}
+  h1 .plus-heart{display:inline-flex;align-items:center;gap:.04em;margin-left:.18em;vertical-align:-.04em;}
+  h1 .plus-heart b{font-weight:800;color:#c98a1a;font-size:.8em;}
+  h1 .plus-heart svg{width:.82em;height:auto;}
   /* WHY HEARTONME (below the hero, the page scrolls) */
   html{overflow-x:hidden;}
   body,body.is-open{height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important;}
@@ -225,9 +233,9 @@
 
   /* HERO LAYOUT (desktop): left = headline, text, counter, buttons · right = VIP card */
   @media(min-width:1000px){
-    .hero-content{display:grid!important;grid-template-columns:1.1fr .9fr;column-gap:64px;align-items:center;text-align:left;max-width:1180px!important;width:100%;}
+    .hero-content{display:grid!important;grid-template-columns:1.45fr .8fr;column-gap:48px;align-items:center;text-align:left;max-width:1180px!important;width:100%;}
     .hero-content > h1,.hero-content > .hero-sub,.hero-content > .hero-actions,.hero-content > .copied{grid-column:1;}
-    .hero-content > h1{font-size:clamp(2rem,min(3.6vw,6vh),3.3rem)!important;}
+    .hero-content > h1{font-size:clamp(1.8rem,min(3.1vw,5.4vh),2.9rem)!important;}
     .hero-content > h1 .hl{display:block!important;margin-left:0!important;}
     .hero-content > .hero-sub{display:block!important;margin:0 0 18px!important;max-width:30em!important;}
     .hero-content > .hero-actions{justify-content:flex-start;}
@@ -339,7 +347,7 @@
         <path d="M60 25c7-11 16-18 27-18 13 0 24 10 24 24 0 17-15 35-51 59" stroke="url(#lg1)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
       </svg>
       <div class="wordmark">Heart<span>OnMe</span></div>
-      <h1>Your Heart, Your Pace.<span class="hl">Meet on Your Terms.</span></h1>
+      <h1><span class="hl">Meet for Real.</span>Your Heart Back, <span class="nowrap"><span class="gold">Plus Theirs</span><span class="hc-btn" aria-label="plus 3 hearts"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><b>3</b></span></span></h1>
       <p class="hero-sub">Hear their voice, meet in real life and make every date count. Every profile has a 15-second voice answer.</p>
       <div class="launch-grid">
       <div class="launch" id="launch">
