@@ -223,6 +223,24 @@
   .why-cta{text-align:center;margin-top:clamp(32px,5vh,48px);}
   @media(max-width:900px){.why-grid{grid-template-columns:1fr;max-width:460px;}}
 
+  /* HERO LAYOUT (desktop): left = headline, text, counter, buttons · right = VIP card */
+  @media(min-width:1000px){
+    .hero-content{display:grid!important;grid-template-columns:1.1fr .9fr;column-gap:64px;align-items:center;text-align:left;max-width:1180px!important;width:100%;}
+    .hero-content > h1,.hero-content > .hero-sub,.hero-content > .hero-actions,.hero-content > .copied{grid-column:1;}
+    .hero-content > h1{font-size:clamp(2rem,min(3.6vw,6vh),3.3rem)!important;}
+    .hero-content > h1 .hl{display:block!important;margin-left:0!important;}
+    .hero-content > .hero-sub{display:block!important;margin:0 0 18px!important;max-width:30em!important;}
+    .hero-content > .hero-actions{justify-content:flex-start;}
+    .launch-grid{display:contents!important;}
+    .launch-grid .launch{grid-column:1;max-width:460px!important;margin:0 0 20px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:left;}
+    .launch-grid .launch .launch-text,.launch-grid .launch .launch-note{display:none!important;}
+    .launch-grid .launch .launch-pill{margin-bottom:8px!important;}
+    .launch-grid .vipbox{grid-column:2;grid-row:1 / span 5;align-self:center;margin:0!important;padding:26px 28px!important;}
+    .launch-grid .vipbox .vip-title{font-size:1.15rem;}
+    .launch-grid .vipbox .vip-perks{grid-template-columns:1fr!important;gap:8px!important;font-size:.98rem;}
+  }
+
+
   /* ONE-SCREEN VIEW on laptops/desktops: hero + launch + VIP + the three cards visible at once */
   @media(min-width:1000px) and (min-height:640px){
     .logo-mark,.wordmark,.why-head,.why-cta,.why-num{display:none!important;}
@@ -373,7 +391,7 @@
       </article>
       <article class="why-card">
         <div class="why-num">2</div>
-        <h3>Dating apps reward chatting. We reward dates.</h3>
+        <h3>Meet in person, get rewarded with hearts 💛</h3>
         <p>Creating a date costs 1 heart. When you <b>meet in person</b> and enter your HOM code, <b>you get your heart back</b>, plus every heart your match gave you.</p>
         <div class="mini" aria-hidden="true">
           <div class="mini-date"><div><b>Coffee date</b><span>Saturday · 15:00</span></div><em>Confirmed</em></div>
