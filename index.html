@@ -200,6 +200,10 @@
   .mini-code{display:flex;gap:6px;justify-content:center;margin:6px 0 12px;}
   .mini-code span{width:34px;height:40px;border-radius:9px;background:#23242d;border:1px solid #3a3b48;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;}
   .mini-code span.f{border-color:#7468c8;}
+  .mini-hearts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .mini-hearts div{background:#23242d;border-radius:10px;padding:8px;text-align:center;}
+  .mini-hearts span{display:block;font-size:.68rem;color:#9a9ea6;margin-bottom:2px;}
+  .mini-hearts b{font-size:1rem;}
   .mini-reward{text-align:center;font-weight:700;color:#ffd27a;background:rgba(255,210,122,.1);border-radius:10px;padding:8px;}
   .mini-steps{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 2px 14px;}
   .mini-step{flex:1;text-align:center;}
@@ -309,12 +313,16 @@
       <article class="why-card">
         <div class="why-num">2</div>
         <h3>Dating apps reward chatting. We reward dates.</h3>
-        <p>Plan your date in the app. <b>Meet, confirm with your HOM code, get hearts.</b></p>
+        <p>Creating a date costs 1 heart. When you <b>meet in person</b> and enter your HOM code, <b>you get your heart back</b>, plus every heart your match gave you.</p>
         <div class="mini" aria-hidden="true">
           <div class="mini-date"><div><b>Coffee date</b><span>Saturday · 15:00</span></div><em>Confirmed</em></div>
-          <div class="mini-label" style="text-align:center">Enter your HOM code</div>
+          <div class="mini-hearts">
+            <div><span>Your date cost</span><b>💛 1</b></div>
+            <div><span>Your match gave you</span><b>💛 3</b></div>
+          </div>
+          <div class="mini-label" style="text-align:center">You met! Enter your HOM code</div>
           <div class="mini-code"><span class="f">H</span><span class="f">O</span><span class="f">M</span><span class="f">•</span><span class="f">•</span><span>&nbsp;</span></div>
-          <div class="mini-reward">💛 Date done, you both earned hearts</div>
+          <div class="mini-reward">You get 💛 1 back + 💛 3 = <b>💛 4</b></div>
         </div>
       </article>
       <article class="why-card">
