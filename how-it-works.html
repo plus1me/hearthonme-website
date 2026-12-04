@@ -43,7 +43,31 @@
       .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
       .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
     }
-  </style>
+  
+  /* photo backgrounds: faces stay free, text sits below them */
+  .hero{position:relative;overflow:hidden;color:#fff;background:#2b1a5c!important;padding-top:0!important;}
+  .hero-photo{height:clamp(300px,50vw,640px);background:url(images/how/bosphorus-dinner.jpg) center 32%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .hero .wrap{position:relative;z-index:1;margin-top:clamp(-150px,-9vw,-60px);}
+  .hero h1{color:#fff;text-shadow:0 2px 18px rgba(20,10,60,.45);}
+  .hero .lede{color:rgba(255,255,255,.9)!important;}
+  .hero .eyebrow{color:#ffd27a!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.25)!important;}
+  .hero .chips a{background:rgba(255,255,255,.95);color:var(--ink);border-color:transparent;box-shadow:0 6px 16px rgba(20,10,60,.25);}
+  .hero .ticket{color:var(--ink);box-shadow:0 30px 60px -12px rgba(10,5,40,.6),0 0 0 6px rgba(255,255,255,.15)!important;}
+  @media(min-width:900px){.hero .ticket{zoom:.85;margin-top:40px}}
+  .final{position:relative;overflow:hidden;color:#fff;background:#1a1230 url(images/how/cafe-date.jpg) center 25%/cover no-repeat!important;
+    min-height:clamp(460px,48vw,640px);display:flex;align-items:flex-end;padding:0 0 clamp(36px,5vw,64px)!important;}
+  .final::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,45,0) 0%,rgba(20,12,45,0) 45%,rgba(30,16,70,.82) 82%,rgba(30,16,70,.92) 100%);}
+  .final .wrap{position:relative;z-index:1;width:100%;}
+  .final h2{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.45);}
+  .final .ai-note{display:block;margin-top:18px;font-size:.75rem;color:rgba(255,255,255,.7);}
+  @media(max-width:899px){
+    .hero .wrap{margin-top:-50px}
+    .final{min-height:560px;background-size:auto 70%!important;background-position:center top!important}
+    .final::before{background:linear-gradient(180deg,rgba(26,18,48,0) 0%,rgba(26,18,48,0) 50%,#1a1230 72%)}
+    .final .wrap{padding:0 6%;box-sizing:border-box}.final h2{font-size:1.7rem}
+  }
+</style>
     <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
 <style>
   :root{--pink:#7468c8;--blush:#ef5f6f;--ink:#17191e;--mid:#6e727b;--soft:#9a9ea6;--page:#f6f6fb;--petal:#e8e8f6;--lilac:#9a90d8;--line:rgba(20,22,28,.09);--grad:#7468c8;--ok:#3f8a1f;}
@@ -359,6 +383,7 @@
 <main class="hw">
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-photo" role="img" aria-label="A couple smiling at each other over dinner by the Bosphorus at night"></div>
     <div class="wrap">
       <div>
         <span class="eyebrow">How it works</span>
@@ -639,6 +664,7 @@
     <div class="wrap">
       <h2>Ready for your first real date?</h2>
       <a class="cta cta-main" href="app/">Open the web app</a>
+      <span class="ai-note">Photos are AI-generated and for illustration only.</span>
     </div>
   </section>
 </main>
