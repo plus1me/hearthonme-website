@@ -1,144 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2a0e4f">
-<script>
-(function(){var d=document.documentElement;
-if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' hom-anim';}})();
-</script>
-<title>Page not found · HeartOnMe</title>
-<meta name="description" content="This page doesn&#039;t exist. Go back to the home page, or open the web app.">
-<link rel="canonical" href="https://heartonme.com/404.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HeartOnMe">
-<meta property="og:title" content="Page not found · HeartOnMe">
-<meta property="og:description" content="This page doesn&#039;t exist. Go back to the home page, or open the web app.">
-<meta property="og:url" content="https://heartonme.com/404.html">
-<meta property="og:image" content="https://heartonme.com/assets/img/og-cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/heart.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/heart.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · HeartOnMe</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/images/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/css/webflow-style.css" />
+  <style>
+    :root{--pink:#7468c8;--pink-light:#9a90d8;--bg:#f6f6fb;--text-dark:#17191e;--text-mid:#6e727b;--grad:#7468c8;}
+    /* Navbar */
+    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(116,104,200,.07)!important;border-bottom:1px solid rgba(116,104,200,.09)!important;font-family:'Inter',sans-serif!important;}
+    /* Brand */
+    .brand{text-decoration:none!important;display:flex!important;align-items:center!important;}
+    .brand-text{font-size:1.35rem!important;font-weight:800!important;background:var(--grad)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;letter-spacing:-.5px!important;}
+    /* Nav links */
+    .w-nav-link{font-family:'Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
+    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(116,104,200,.06)!important;}
+    /* Coming Soon button */
+    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(116,104,200,.35)!important;border:none!important;}
+
+
+    /* Brand in top-left corner */
+    .navbar .container.w-container{display:flex!important;align-items:center!important;gap:24px;padding-left:5%!important;padding-right:5%!important;max-width:none!important;}
+    .navbar .container.w-container::before,.navbar .container.w-container::after{display:none!important;}
+    .navbar .brand{float:none!important;flex-shrink:0;padding:0!important;}
+    .navbar .w-nav-menu{flex:1;float:none!important;}
+    .navbar .w-nav-button{margin-left:auto;float:none!important;}
+    /* Mobile menu (replaces Webflow JS) */
+    .navbar.w-nav{position:relative;z-index:100;}
+    .w-nav-button{cursor:pointer;user-select:none;}
+    @media screen and (max-width:991px){
+      .navbar.nav-open .w-nav-menu{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
+        position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 5% 18px;
+        box-shadow:0 12px 24px rgba(20,22,28,.08);}
+      .navbar.nav-open .w-nav-menu .w-nav-link{display:block;}
+      .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
+      .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
+    }
+  </style>
+  <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
+  <script>
+    // Deep links into the web app (e.g. /app/matches after a reload) land here on GitHub Pages.
+    // Send them to the app, which restores the path.
+    (function () {
+      var p = location.pathname;
+      if (p.indexOf('/app/') === 0 && p !== '/app/') {
+        location.replace('/app/?redirect=' + encodeURIComponent(p.slice(4) + location.search + location.hash));
+      }
+    })();
+  </script>
+  <style>
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f6f6fb;color:#17191e;font-family:'Inter',sans-serif;}
+    .nf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;}
+    .nf h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.04em;margin:0 0 12px;}
+    .nf p{color:#6e727b;font-size:1.05rem;line-height:1.6;max-width:30em;margin:0 0 28px;}
+    .nf .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+    .nf a{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:50px;font-weight:700;text-decoration:none;}
+    .nf .main{background:#7468c8;color:#fff;box-shadow:0 12px 28px rgba(116,104,200,.3);}
+    .nf .quiet{background:#fff;color:#17191e;border:2px solid rgba(20,22,28,.09);}
+    .page-footer{text-align:center;font-size:.74rem;color:#9a9ea6;padding:12px 5%;background:#eeeef9;}
+    .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
+  .page-footer .pf-link:hover{color:#ef5f6f!important;}
+</style>
 </head>
-<body id="top">
-<a class="hom-skip" href="#main">Skip to content</a>
-
-<header class="hom-header">
-  <div class="hom-header__inner">
-    <a class="hom-brand" href="/index.html" aria-label="HeartOnMe home">
-      <img src="/assets/heart.png" alt="" width="30" height="30">
-      <span>Heart<em>On</em>Me</span>
-    </a>
-
-    <button class="hom-burger" type="button" aria-expanded="false" aria-controls="hom-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="hom-nav" id="hom-nav" aria-label="Main">
-      <ul>
-                <li>
-          <a href="/index.html">Home</a>
-        </li>
-                <li>
-          <a href="/web-app.html">Web App</a>
-        </li>
-                <li>
-          <a href="/how-it-works.html">How it works</a>
-        </li>
-                <li>
-          <a href="/about.html">About</a>
-        </li>
-                <li>
-          <a href="/contact.html">Contact</a>
-        </li>
-                <li>
-          <a href="/help.html">Help</a>
-        </li>
-                <li>
-          <a href="/age-policy.html">Age Policy</a>
-        </li>
-              </ul>
-      <a class="hom-btn hom-btn--purple hom-nav__cta" href="https://heartonme.com/app/">Join now</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-<section class="hom-pagehero hom-pagehero--photo">
-  <div class="hom-brushes" aria-hidden="true">
-  <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <defs>
-      <path id="hom-brush-heart" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
-    </defs>
-    <use href="#hom-brush-heart" fill="#a855f7" fill-opacity=".34"
-         transform="translate(96 44) rotate(-13) scale(4.5)"/>
-    <use href="#hom-brush-heart" fill="#c084fc" fill-opacity=".26"
-         transform="translate(548 -26) rotate(9) scale(5.3)"/>
-    <use href="#hom-brush-heart" fill="#ddd6fe" fill-opacity=".22"
-         transform="translate(980 18) rotate(-7) scale(4.9)"/>
-  </svg>
-</div>
-  <div class="hom-heromedia" aria-hidden="true"><img src="/assets/img/og-cover.jpg" alt="" loading="eager" fetchpriority="high" decoding="async"></div>
-  <div class="hom-wrap">
-    <p class="hom-eyebrow hom-eyebrow--light"><span class="hom-dot"></span>404</p>
-    <h1 class="hom-pagehero__title">This page <span class="hom-mark">doesn&rsquo;t exist.</span></h1>
-    <p class="hom-pagehero__lead">The link may be old or mistyped. Go back to the home page, or open the web app to see your matches and dates.</p>
-  </div>
-  <div class="hom-wave" aria-hidden="true">
-  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
-    <path fill="#dcc6fb" fill-opacity=".55" d="M0 58c180 62 352-34 540 6s286 84 486 46 274-66 414-92v122H0Z"/>
-    <path fill="#efe4ff" fill-opacity=".85" d="M0 78c190 56 356-28 548 10s290 78 496 40 258-58 396-80v92H0Z"/>
-    <path fill="#ffffff" d="M0 100c200 50 368-20 566 14s296 66 500 30 236-46 374-64v60H0Z"/>
-  </svg>
-</div>
-</section>
-<section class="hom-section">
-  <div class="hom-wrap hom-actions hom-actions--center">
-    <a class="hom-btn hom-btn--purple hom-btn--lg" href="/index.html">Go to home page</a>
-    <a class="hom-btn hom-btn--ghost hom-btn--lg" href="https://heartonme.com/app/">Open the web app</a>
-  </div>
-</section>
-
-</main>
-
-<footer class="hom-footer">
-  <div class="hom-wrap hom-footer__top">
-    <div class="hom-footer__brand">
-      <a class="hom-brand hom-brand--light" href="/index.html">
-        <img src="/assets/heart.png" alt="" width="28" height="28">
-        <span>Heart<em>On</em>Me</span>
-      </a>
-      <p>From first heart to first date.</p>
+<body class="body">
+  <main class="nf">
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be old or mistyped. Go back to the home page, or open the web app to see your matches and dates.</p>
+    <div class="row">
+      <a class="main" href="/">Go to home page</a>
+      <a class="quiet" href="/app/">Open the web app</a>
     </div>
-
-    <nav class="hom-footer__nav" aria-label="Footer">
-            <a href="/index.html">Home</a>
-            <a href="/web-app.html">Web App</a>
-            <a href="/how-it-works.html">How it works</a>
-            <a href="/about.html">About</a>
-            <a href="/contact.html">Contact</a>
-            <a href="/help.html">Help</a>
-            <a href="/age-policy.html">Age Policy</a>
-          </nav>
-
-    <a class="hom-totop" href="#top" aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a>
-  </div>
-
-  <div class="hom-wrap hom-footer__bottom">
-    <p>&copy; 2026 HeartOnMe. All Rights Reserved.</p>
-    <p class="hom-footer__legal">
-      <a href="/privacy.html">Privacy Policy</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="/age-policy.html">Age Policy</a>
-    </p>
-  </div>
-</footer>
-
-<script src="/assets/main.js" defer></script>
+  </main>
+  <div class="page-footer"><a class="pf-link" href="/privacy.html">Privacy Policy</a> · <a class="pf-link" href="/age-policy.html">Age Policy</a><br>© 2026 HeartOnMe. All Rights Reserved.</div>
 </body>
 </html>

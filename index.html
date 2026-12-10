@@ -1,327 +1,420 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2a0e4f">
-<script>
-(function(){var d=document.documentElement;
-if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' hom-anim';}})();
-</script>
-<title>HeartOnMe – From first heart to first date</title>
-<meta name="description" content="For singles ready to meet in person. Break the ice with AI replies, make a plan, and earn hearts when you meet.">
-<link rel="canonical" href="https://heartonme.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HeartOnMe">
-<meta property="og:title" content="HeartOnMe – From first heart to first date">
-<meta property="og:description" content="For singles ready to meet in person. Break the ice with AI replies, make a plan, and earn hearts when you meet.">
-<meta property="og:url" content="https://heartonme.com/">
-<meta property="og:image" content="https://heartonme.com/assets/img/og-cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/heart.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/heart.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="preload" as="image" href="assets/img/hero-couple.jpg">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HeartOnMe","url":"https://heartonme.com","description":"For singles ready to meet in person. Break the ice with AI replies, make a plan, and earn hearts when you meet."}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HeartOnMe – From first heart to first date</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="css/webflow-style.css" />
+  <style>
+    :root{--pink:#7468c8;--pink-light:#9a90d8;--bg:#f6f6fb;--text-dark:#17191e;--text-mid:#6e727b;--grad:#7468c8;}
+    /* Navbar */
+    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(116,104,200,.07)!important;border-bottom:1px solid rgba(116,104,200,.09)!important;font-family:'Inter',sans-serif!important;}
+    /* Brand */
+    .brand{text-decoration:none!important;display:flex!important;align-items:center!important;}
+    .brand-text{font-size:1.35rem!important;font-weight:800!important;background:var(--grad)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;letter-spacing:-.5px!important;}
+    /* Nav links */
+    .w-nav-link{font-family:'Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
+    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(116,104,200,.06)!important;}
+    /* Coming Soon button */
+    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(116,104,200,.35)!important;border:none!important;}
+
+
+    /* Brand in top-left corner */
+    .navbar .container.w-container{display:flex!important;align-items:center!important;gap:24px;padding-left:5%!important;padding-right:5%!important;max-width:none!important;}
+    .navbar .container.w-container::before,.navbar .container.w-container::after{display:none!important;}
+    .navbar .brand{float:none!important;flex-shrink:0;padding:0!important;}
+    .navbar .w-nav-menu{flex:1;float:none!important;}
+    .navbar .w-nav-button{margin-left:auto;float:none!important;}
+    /* Mobile menu (replaces Webflow JS) */
+    .navbar.w-nav{position:relative;z-index:100;}
+    .w-nav-button{cursor:pointer;user-select:none;}
+    @media screen and (max-width:991px){
+      .navbar.nav-open .w-nav-menu{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
+        position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 5% 18px;
+        box-shadow:0 12px 24px rgba(20,22,28,.08);}
+      .navbar.nav-open .w-nav-menu .w-nav-link{display:block;}
+      .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
+      .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
+    }
+  </style>
+  <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
+
+<style>
+  html{overflow-x:hidden}
+  body.body{background:#f7f5fc;font-family:'Inter',sans-serif;color:#17191e;margin:0}
+  :root{--p:#7468c8;--p2:#5a3fb8;--deep:#2a1a5e;--gold:#e0a526;--gold2:#c8891a;--ink:#17191e;--mid:#5e6270}
+  .gold-grad{background:linear-gradient(90deg,#e8a92a,#c8891a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#4b2aa8 0%,#5e3fc2 38%,#7a5cd0 60%,#3a2580 100%);color:#fff;min-height:540px}
+  .hero-photo{position:absolute;right:0;top:0;bottom:0;width:62%;background:url(images/home/hero-couple.jpg) center 30%/cover no-repeat}
+  .hero-photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%)}
+  .hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,20,90,.35),rgba(0,0,0,0) 40%)}
+  .hero-in{position:relative;z-index:2;max-width:1220px;margin:0 auto;padding:clamp(48px,7vw,84px) 5% 96px}
+  .hero h1{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(2.6rem,5.2vw,4.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0 0 6px;max-width:9.5em}
+  .swoosh{display:block;width:min(430px,70%);height:22px;margin:6px 0 26px}
+  .hero-sub{font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.45;max-width:27em;margin:0 0 30px;color:rgba(255,255,255,.92)}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.08rem;border-radius:50px;padding:16px 34px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-p{background:#7b5cf0;color:#fff;box-shadow:0 10px 26px rgba(30,10,90,.35),inset 0 0 0 1.5px rgba(255,255,255,.25)}
+  .btn-w{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(30,10,90,.25)}
+  .pills{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:50px;padding:8px 15px;font-size:.88rem;font-weight:600;box-shadow:0 4px 14px rgba(30,10,90,.18)}
+  .pill svg{width:16px;height:16px}
+  .pill .h{fill:#ef5f6f}
+  .copied{position:absolute;left:5%;margin-top:-18px;font-size:.85rem;opacity:0;transition:opacity .3s}.copied.show{opacity:1}
+  /* date card on photo */
+  .date-card{position:absolute;z-index:3;right:3%;bottom:36px;width:300px;background:rgba(24,22,36,.92);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 20px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:rotate(-2deg)}
+  .date-card .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .date-card b{font-size:1.15rem;display:block}.date-card small{color:#b9b8c8;font-size:.85rem}
+  .date-card .ok{background:rgba(127,216,168,.16);color:#7fd8a8;font-size:.76rem;font-weight:700;border-radius:50px;padding:4px 10px}
+  .date-card .lbl{text-align:center;font-size:.84rem;margin:14px 0 8px;color:#e6e5f0}
+  .date-card .code{display:flex;gap:7px;justify-content:center}
+  .date-card .code span{width:34px;height:40px;border-radius:9px;border:1.5px solid #7468c8;display:grid;place-items:center;font-weight:800}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;z-index:2;width:100%;height:70px;display:block}
+  /* VIP strip */
+  .vip-strip{position:relative;z-index:4;max-width:1180px;margin:-34px auto 0;width:90%;background:linear-gradient(90deg,#fff8e8,#fdf0d2);border:1.5px solid #f0d597;border-radius:22px;padding:18px 28px;display:flex;align-items:center;gap:22px;box-shadow:0 14px 34px rgba(120,80,20,.12)}
+  .vip-badge{flex:none;background:linear-gradient(90deg,#d79a1f,#b97a12);color:#fff;font-weight:800;font-size:.9rem;border-radius:50px;padding:7px 16px}
+  .vip-strip .t{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(1rem,1.7vw,1.32rem);font-weight:800;letter-spacing:-.02em}
+  .vip-strip .sep{width:1.5px;align-self:stretch;background:#e7cf98}
+  .vip-strip .left{display:flex;align-items:center;gap:18px;flex:1;min-width:220px}
+  .vip-strip .left span{font-size:1.1rem;white-space:nowrap}.vip-strip .left b{font-size:1.25rem}
+  .vbar{flex:1;height:10px;border-radius:10px;background:#efe3c6;overflow:hidden}
+  .vbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#e8a92a,#c8891a);transition:width 1s ease}
+  /* HOW */
+  .disp{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+  .how-wrap{position:relative;overflow:hidden;padding:clamp(50px,7vw,80px) 0 60px}
+  .how-wrap{background:linear-gradient(180deg,#f7f5fc,#f1ebfd 60%,#f7f5fc)}
+  .satin{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .how{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 5%}
+  .how h2{text-align:center;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(2rem,4.4vw,3.5rem);font-weight:800;letter-spacing:-.035em;color:#17191e;margin:0 0 50px}
+  .how h2 .u{position:relative;white-space:nowrap;color:#6a3fd8}
+  .how h2 .u svg{position:absolute;left:-6%;bottom:-.38em;width:116%;height:.42em}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%}
+  .item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:'blob txt' 'card card';column-gap:20px;align-items:start}
+  .item .blob{grid-area:blob}.item .txt{grid-area:txt}.item .dk{grid-area:card}
+  .blob{position:relative}
+  .blob .img{aspect-ratio:.86;background-size:cover;background-position:center;border-radius:42% 58% 38% 62% / 48% 40% 60% 52%;box-shadow:0 18px 40px rgba(60,30,130,.16)}
+  .blob.a .img{background-image:url(images/home/step-chat.jpg)}
+  @media(min-width:1000px){.blob.a{margin-left:-14%}.blob.a .img{aspect-ratio:.82}}
+  .blob.b .img{background-image:url(images/home/step-flowers.jpg);border-radius:58% 42% 55% 45% / 40% 55% 45% 60%}
+  .item .txt{padding-top:24px;position:relative}
+  .item h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(1.45rem,2.3vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px}
+  .orange{color:#f29a1f}
+  .item p{font-size:.98rem;line-height:1.45;color:#3d3f4a;margin:0}
+  .item p b{color:#17191e}
+  .spark-lines{position:absolute;top:0;right:8%;width:30px;height:30px}
+  .dk{position:relative;z-index:2;background:linear-gradient(180deg,#26233d,#18172b);color:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 40px rgba(30,20,70,.3);border:1px solid rgba(255,255,255,.08);margin:-56px 0 0 8%;width:86%;max-width:none}
+  .dk.rw{margin:-56px 0 0 6%;width:90%;text-align:center}
+  .bubble{background:#302d4a;border:1px solid #403d60;border-radius:14px;padding:10px 14px;font-size:.92rem;margin-bottom:10px}
+  .ai-l{display:flex;align-items:center;gap:7px;font-size:.88rem;margin:4px 0 8px}.ai-l svg{width:16px;height:16px}
+  .ai{display:flex;gap:10px;align-items:flex-start;background:#3a3462;border:1px solid #5a4fa0;border-radius:12px;padding:9px 12px;font-size:.88rem;margin-top:7px}
+  .ai i{font-style:normal;font-size:.7rem;font-weight:800;background:#7a5cf0;border-radius:6px;padding:2px 6px;margin-top:1px}
+  .rw .t{font-size:.95rem;font-weight:600;margin-bottom:12px;display:flex;gap:6px;align-items:flex-start;justify-content:center;color:#fff}.rw .t b{color:#ffd27a}.rw .t svg{width:16px;height:16px;flex:none;margin-top:2px}
+  .sum{display:flex;justify-content:center;align-items:flex-start;gap:12px}
+  .sum>div{display:flex;flex-direction:column;align-items:center}
+  .sum b{display:flex;align-items:center;gap:4px;font-size:1.9rem;font-weight:800}
+  .sum b svg{width:26px;height:26px;fill:#f2b33b}
+  .sum small{font-size:.8rem;color:#ffd27a;margin-top:2px;white-space:nowrap}
+  .sum .op{font-size:1.7rem;font-weight:800;color:#ffd27a;padding-top:4px}
+  /* STEPS */
+  .steps{position:relative;z-index:1;max-width:1180px;margin:60px auto 0;width:92%;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.8);border-radius:30px;padding:34px 40px;display:grid;grid-template-columns:1.15fr auto 2.7fr;gap:34px;align-items:center;box-shadow:0 18px 40px rgba(90,60,180,.10)}
+  .steps h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:800;letter-spacing:-.03em;margin:0 0 16px;position:relative;display:inline-block}
+  .steps h3 .dot{color:#6a3fd8}
+  .steps h3 svg{position:absolute;left:-10px;bottom:-14px;width:62%;height:14px}
+  .steps .intro p{color:#3d3f4a;font-size:1.02rem;line-height:1.45;margin:6px 0 0}
+  .vline{width:1.5px;height:120px;background:#cfc6ee}
+  .tiles{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .tile{flex:1;text-align:center;max-width:210px}
+  .tile .box{background:linear-gradient(180deg,#2c283f,#1b1a2c);color:#fff;border-radius:18px;padding:12px 10px 14px;font-weight:700;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 26px rgba(30,20,70,.25)}
+  .tile .ic{width:48px;height:48px;border-radius:50%;background:#45405f;display:grid;place-items:center;font-size:1.5rem}
+  .tile .ic svg{width:28px;height:28px}
+  .tile p{color:#2f313b;font-size:1rem;margin:12px 0 0;line-height:1.35}
+  .arr{color:#7a4fe0;font-size:1.7rem;font-weight:700;margin-top:30px}
+  .duo{position:relative}
+  .string{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+  .string path{fill:none;stroke:#7a4fe0;stroke-opacity:.9;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(122,79,224,.25))}
+  @media(max-width:999px){.string{display:none}}
+  /* floating cards */
+  .dk{background:linear-gradient(180deg,rgba(40,34,70,.97),rgba(22,20,40,.97))!important;border-radius:22px!important;outline:3px solid rgba(255,255,255,.75);outline-offset:-1px}
+  .dk .ai{background:linear-gradient(180deg,#43397a,#352d66)!important;border:1px solid #7b6ad8!important}
+  .dk .bubble{background:#34304f!important;border-color:#4a4570!important}
+  .dk{border:1.5px solid rgba(255,255,255,.18)!important}
+  @media(min-width:1000px){
+    .item .dk{--y:0px;transform:translateY(var(--y));animation:floaty 6s ease-in-out infinite}
+    .item .dk.rw{--y:10px;animation-delay:-3s}
+    .item .dk:not(.rw){box-shadow:0 30px 60px -10px rgba(110,60,230,.75),0 14px 40px rgba(140,100,255,.45),0 0 0 6px rgba(255,255,255,.35)!important}
+    .item .dk.rw{box-shadow:0 30px 60px -10px rgba(214,150,30,.7),0 14px 40px rgba(242,179,59,.45),0 0 0 6px rgba(255,255,255,.35)!important}
+  }
+  @keyframes floaty{0%,100%{transform:translateY(var(--y))}50%{transform:translateY(calc(var(--y) - 6px))}}
+  @media(prefers-reduced-motion:reduce){.item .dk{animation:none!important}}
+
+  /* BUSINESS-CARD LOOK, BOBBING ON A WAVE */
+  .how .item .dk{position:relative;transform-style:preserve-3d;will-change:transform;
+    background:linear-gradient(150deg,#3a3168 0%,#251f45 45%,#17142b 100%)!important;outline:none!important;border:1px solid rgba(255,255,255,.22)!important}
+  .how .item .dk::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);mix-blend-mode:screen}
+  .how .item .dk:not(.rw){box-shadow:
+      0 1px 0 #4a4180,0 2px 0 #3f3772,0 3px 0 #362f64,0 4px 0 #2e2857,0 5px 0 #27224b,0 6px 0 #211c40,
+      0 30px 60px -12px rgba(110,60,230,.8),0 16px 44px rgba(150,110,255,.5),0 0 34px rgba(150,110,255,.35)!important;
+    --t:perspective(1000px) rotateX(10deg) rotateY(12deg) rotateZ(-4deg)}
+  .how .item .dk.rw{background:linear-gradient(150deg,#3d3160 0%,#272040 45%,#18152a 100%)!important;box-shadow:
+      0 1px 0 #6a5a3a,0 2px 0 #5c4e33,0 3px 0 #4e422c,0 4px 0 #403726,0 5px 0 #342d20,0 6px 0 #29231a,
+      0 30px 60px -12px rgba(214,150,30,.75),0 16px 44px rgba(242,179,59,.5),0 0 34px rgba(255,200,80,.35)!important;
+    --t:perspective(1000px) rotateX(9deg) rotateY(-12deg) rotateZ(3.5deg)}
+  .how .item .dk{transform:var(--t)!important;animation:bob 7s ease-in-out infinite!important}
+  .how .item .dk.rw{animation:bob2 8s ease-in-out infinite!important;animation-delay:-2.5s!important}
+  @keyframes bob{
+    0%,100%{transform:perspective(1000px) translateY(0) rotateX(10deg) rotateY(12deg) rotateZ(-4deg)}
+    25%{transform:perspective(1000px) translateY(-10px) rotateX(5deg) rotateY(8deg) rotateZ(-1.5deg)}
+    50%{transform:perspective(1000px) translateY(-3px) rotateX(12deg) rotateY(14deg) rotateZ(-5deg)}
+    75%{transform:perspective(1000px) translateY(-12px) rotateX(6deg) rotateY(9deg) rotateZ(-2.5deg)}}
+  @keyframes bob2{
+    0%,100%{transform:perspective(1000px) translateY(14px) rotateX(9deg) rotateY(-12deg) rotateZ(3.5deg)}
+    30%{transform:perspective(1000px) translateY(4px) rotateX(4deg) rotateY(-8deg) rotateZ(1.5deg)}
+    55%{transform:perspective(1000px) translateY(12px) rotateX(11deg) rotateY(-14deg) rotateZ(4.5deg)}
+    80%{transform:perspective(1000px) translateY(2px) rotateX(5deg) rotateY(-9deg) rotateZ(2deg)}}
+  @media(max-width:999px){
+    .how .item .dk{--t:perspective(1000px) rotateX(6deg) rotateZ(-2deg)!important;animation:bobm 6s ease-in-out infinite!important}
+    .how .item .dk.rw{--t:perspective(1000px) rotateX(6deg) rotateZ(2deg)!important}
+    @keyframes bobm{0%,100%{transform:perspective(1000px) translateY(0) rotateX(6deg) rotateZ(-2deg)}50%{transform:perspective(1000px) translateY(-6px) rotateX(3deg) rotateZ(1deg)}}
+  }
+  @media(prefers-reduced-motion:reduce){.how .item .dk{animation:none!important}}
+
+  /* HERO "Coffee date" card: business-card look, gold glow, bobbing */
+  .date-card{transform-style:preserve-3d;will-change:transform;
+    background:linear-gradient(150deg,#3d3160 0%,#272040 45%,#18152a 100%)!important;border:1px solid rgba(255,255,255,.22)!important;
+    box-shadow:0 1px 0 #6a5a3a,0 2px 0 #5c4e33,0 3px 0 #4e422c,0 4px 0 #403726,0 5px 0 #342d20,0 6px 0 #29231a,
+      0 30px 60px -12px rgba(214,150,30,.8),0 16px 44px rgba(242,179,59,.55),0 0 38px rgba(255,200,80,.4)!important;
+    transform:perspective(1000px) rotateX(9deg) rotateY(-14deg) rotateZ(-3deg)!important;animation:bobHero 7.5s ease-in-out infinite!important}
+  .date-card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);mix-blend-mode:screen}
+  .date-card .code span{border-color:#e0a526!important;color:#ffd27a;background:rgba(255,210,122,.06)}
+  .date-card .lbl{color:#f3e4c2!important}
+  @keyframes bobHero{
+    0%,100%{transform:perspective(1000px) translateY(0) rotateX(9deg) rotateY(-14deg) rotateZ(-3deg)}
+    30%{transform:perspective(1000px) translateY(-10px) rotateX(4deg) rotateY(-9deg) rotateZ(-1deg)}
+    55%{transform:perspective(1000px) translateY(-2px) rotateX(11deg) rotateY(-16deg) rotateZ(-4.5deg)}
+    80%{transform:perspective(1000px) translateY(-12px) rotateX(5deg) rotateY(-10deg) rotateZ(-2deg)}}
+  @media(prefers-reduced-motion:reduce){.date-card{animation:none!important}}
+  .cta-row{text-align:center;margin:34px 0 10px;position:relative;z-index:1}
+  .foot{text-align:center;color:#6e727b;font-size:.85rem;padding:18px 5% 28px;background:linear-gradient(180deg,rgba(0,0,0,0),#ece7f8)}
+  .foot a{color:#6e727b;text-decoration:none}.foot a:hover{color:var(--p)}
+  .foot .ai-note{display:block;font-size:.72rem;color:#a0a3ad;margin-top:6px}
+  /* RESPONSIVE */
+  @media(max-width:999px){
+    .hero{min-height:0}
+    .hero-photo{position:relative;width:100%;height:330px;flex:none}
+    .hero-photo{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 40%);mask-image:linear-gradient(0deg,transparent 0,#000 40%)}
+    .hero-photo:after{background:none}
+    .hero{display:flex;flex-direction:column}
+    .hero-in{padding:20px 6% 90px}
+    .date-card{right:5%;bottom:auto;top:160px;width:240px;padding:12px 14px}
+    .date-card .code span{width:28px;height:34px}
+    .duo{grid-template-columns:minmax(0,1fr);gap:60px}
+    .item{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}.vline{display:none}
+  }
+  @media(max-width:600px){
+    .vip-strip{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 18px}.vip-strip .sep{display:none}.vip-strip .left{width:100%}
+    .item{grid-template-columns:minmax(0,1fr);grid-template-areas:'txt' 'blob' 'card'}
+    .duo{grid-template-columns:minmax(0,1fr)}
+    .how{padding:0 6%}
+    .item .txt{padding-top:0;margin-bottom:16px}
+    .dk,.dk.rw{margin:-50px 0 0 0;width:100%;box-sizing:border-box}
+    .sum{gap:6px}.sum b{font-size:1.5rem}.sum small{font-size:.7rem;white-space:normal;text-align:center}
+    .spark-lines{display:none}
+    .blob .img{aspect-ratio:1.1}
+    .steps{padding:24px 20px}
+    .tiles{flex-direction:column;align-items:stretch}.arr{transform:rotate(90deg);margin:0 auto}
+  }
+</style>
 </head>
-<body class="is-home" id="top">
-<a class="hom-skip" href="#main">Skip to content</a>
-
-<header class="hom-header">
-  <div class="hom-header__inner">
-    <a class="hom-brand" href="index.html" aria-label="HeartOnMe home">
-      <img src="assets/heart.png" alt="" width="30" height="30">
-      <span>Heart<em>On</em>Me</span>
-    </a>
-
-    <button class="hom-burger" type="button" aria-expanded="false" aria-controls="hom-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="hom-nav" id="hom-nav" aria-label="Main">
-      <ul>
-                <li>
-          <a href="index.html" aria-current="page">Home</a>
-        </li>
-                <li>
-          <a href="web-app.html">Web App</a>
-        </li>
-                <li>
-          <a href="how-it-works.html">How it works</a>
-        </li>
-                <li>
-          <a href="about.html">About</a>
-        </li>
-                <li>
-          <a href="contact.html">Contact</a>
-        </li>
-                <li>
-          <a href="help.html">Help</a>
-        </li>
-                <li>
-          <a href="age-policy.html">Age Policy</a>
-        </li>
-              </ul>
-      <a class="hom-btn hom-btn--purple hom-nav__cta" href="https://heartonme.com/app/">Join now</a>
-    </nav>
+<body class="body">
+<div data-collapse="medium"
+  role="banner" class="navbar w-nav">
+  <div class="container w-container">
+    <a href="index.html" class="brand w-nav-brand" aria-label="HeartOnMe home"><span class="brand-text">HeartOnMe</span></a>
+    <nav role="navigation" class="nav-menu w-nav-menu">
+			<a href="index.html" class="nav-link w-nav-link active" aria-current="page">Home</a>
+			<a href="web-app.html" class="nav-link-6 w-nav-link">Web App</a>
+			<a href="how-it-works.html" class="nav-link-7 w-nav-link">How it works</a>
+			<a href="about.html" class="nav-link-2 w-nav-link">About</a>
+      <a href="contact.html" class="nav-link-3 w-nav-link">Contact</a>
+			<a href="help.html" class="nav-link-4 w-nav-link">Help</a>
+			<a href="age-policy.html" class="nav-link-5 w-nav-link">Age Policy</a>
+			<a href="app/" class="button w-button" id="navBtn">Join now</a>
+		</nav>
+    <div class="menu-button w-nav-button">
+      <div class="icon-2 w-icon-nav-menu"></div>
+    </div>
   </div>
-</header>
-
-<main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hom-hero">
-  <div class="hom-hero__bg" aria-hidden="true"></div>
-    <div class="hom-brushes" aria-hidden="true">
-  <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <defs>
-      <path id="hom-brush-heart" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
-    </defs>
-    <use href="#hom-brush-heart" fill="#a855f7" fill-opacity=".34"
-         transform="translate(96 44) rotate(-13) scale(4.5)"/>
-    <use href="#hom-brush-heart" fill="#c084fc" fill-opacity=".26"
-         transform="translate(548 -26) rotate(9) scale(5.3)"/>
-    <use href="#hom-brush-heart" fill="#ddd6fe" fill-opacity=".22"
-         transform="translate(980 18) rotate(-7) scale(4.9)"/>
-  </svg>
 </div>
-  <div class="hom-wrap hom-hero__grid">
-    <div class="hom-hero__copy">
-      <h1>From first heart<br>to <span class="hom-mark">first date.</span></h1>
-      <p class="hom-hero__lead">
-        For singles ready to meet in person. Break the ice with AI replies,
-        make a plan, and earn hearts when you meet.
-      </p>
 
-      <div class="hom-hero__actions">
-        <a class="hom-btn hom-btn--purple hom-btn--lg" href="https://heartonme.com/app/">Join now, it&rsquo;s free</a>
-        <a class="hom-btn hom-btn--white hom-btn--lg" href="web-app.html">Invite a friend</a>
-      </div>
 
-      <ul class="hom-pills">
-        <li><span class="hom-pills__ico" aria-hidden="true">&#10022;</span> AI conversation help</li>
-        <li><span class="hom-pills__ico" aria-hidden="true">&#127897;</span> 15-second voice answers</li>
-        <li><span class="hom-pills__ico hom-pills__ico--red" aria-hidden="true">&#10084;</span> Hearts for real dates</li>
-      </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset=".55" stop-color="#FFC22E"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs></svg>
+<section class="hero">
+  <div class="hero-photo" role="img" aria-label="A couple laughing together on a café terrace at sunset"></div>
+  <div class="date-card" aria-hidden="true">
+    <div class="top"><div><b>Coffee date</b><small>Saturday · 19:00</small></div><span class="ok">Confirmed</span></div>
+    <div class="lbl">You met! Enter your match&rsquo;s HOM code</div>
+    <div class="code"><span>H</span><span>O</span><span>M</span><span>–</span><span>–</span></div>
+  </div>
+  <div class="hero-in">
+    <h1>From first heart to first date.</h1>
+    <svg class="swoosh" viewBox="0 0 430 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C120 4 300 2 426 10" stroke="#f2b33b" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <p class="hero-sub">For singles ready to meet in person. Break the ice with AI replies, make a plan, and earn hearts when you meet.</p>
+    <div class="hero-btns">
+      <a href="app/" class="btn btn-p" id="mainBtn">Join now, it&rsquo;s free</a>
+      <button type="button" class="btn btn-w" id="inviteBtn">Invite a friend</button>
     </div>
-
-    <div class="hom-hero__media">
-      <figure class="hom-photo hom-photo--blob-hero"><img src="assets/img/hero-couple.jpg" alt="A couple laughing together on a cafe terrace at sunset" loading="eager" fetchpriority="high" decoding="async"></figure>
-      <div class="hom-datecard">
-        <div class="hom-datecard__head">
-          <div>
-            <strong>Coffee date</strong>
-            <small>Saturday &middot; 19:00</small>
-          </div>
-          <span class="hom-chip hom-chip--green">Confirmed</span>
-        </div>
-        <p class="hom-datecard__note">You met! Enter your match&rsquo;s HOM code</p>
-        <div class="hom-code" aria-label="HOM code entry">
-          <span>H</span><span>O</span><span>M</span><span class="is-empty"></span><span class="is-empty"></span>
-        </div>
-      </div>
+    <div class="copied" id="copied">Link copied 💛</div>
+    <div class="pills">
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#gGold)"><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(14.5 13) scale(.85)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(5.5 6) scale(.42)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(6.5 18) scale(.36)"/></g></svg>AI conversation help</span>
+      <span class="pill">🎙️ 15-second voice answers</span>
+      <span class="pill"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>Hearts for real dates</span>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 10 420 60 720 40 S1200 10 1440 30 V70 H0Z" fill="#f7f5fc"/><path d="M0 52 C300 30 520 70 820 52 S1260 30 1440 46 V70 H0Z" fill="#ece5fb" opacity=".7"/></svg>
+</section>
 
-  <div class="hom-wave" aria-hidden="true">
-  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
-    <path fill="#d9c3fa" fill-opacity=".55" d="M0 58c180 62 352-34 540 6s286 84 486 46 274-66 414-92v122H0Z"/>
-    <path fill="#f3eaff" fill-opacity=".85" d="M0 78c190 56 356-28 548 10s290 78 496 40 258-58 396-80v92H0Z"/>
-    <path fill="#ffffff" d="M0 100c200 50 368-20 566 14s296 66 500 30 236-46 374-64v60H0Z"/>
-  </svg>
-</div></section>
+<div class="vip-strip" id="vipbox">
+  <span class="vip-badge">★ VIP</span>
+  <span class="t">First 300 members get <span class="gold-grad">a week of VIP free</span></span>
+  <span class="sep"></span>
+  <div class="left" id="vipLeftRow" hidden><span><b id="vipLeft">300</b> places left</span><span class="vbar"><i id="vipBar"></i></span></div>
+</div>
 
-<!-- ============ VIP BANNER ============ -->
-<section class="hom-vip-wrap">
-    <div class="hom-wave hom-wave--flip" aria-hidden="true">
-  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
-    <path fill="#cbaaf7" fill-opacity=".55" d="M0 58c180 62 352-34 540 6s286 84 486 46 274-66 414-92v122H0Z"/>
-    <path fill="#e4d3fc" fill-opacity=".85" d="M0 78c190 56 356-28 548 10s290 78 496 40 258-58 396-80v92H0Z"/>
-    <path fill="#f7f1ff" d="M0 100c200 50 368-20 566 14s296 66 500 30 236-46 374-64v60H0Z"/>
-  </svg>
-</div>  <div class="hom-wrap">
-    <div class="hom-vip">
-      <span class="hom-vip__badge"><span aria-hidden="true">&#9733;</span> VIP</span>
-      <p class="hom-vip__text">First 300 members get <em>a week of VIP free</em></p>
-      <div class="hom-vip__meter">
-        <p><strong>294</strong> places left</p>
-        <div class="hom-vip__bar"><span></span></div>
-      </div>
+<div class="how-wrap">
+<svg class="satin" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a2f5"/><stop offset=".5" stop-color="#e9e1fd"/><stop offset="1" stop-color="#a98ef0"/></linearGradient>
+ <linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#c5b2f7" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="w3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9f80ee"/><stop offset=".6" stop-color="#dcd0fb"/><stop offset="1" stop-color="#f4effe"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<path d="M0 60 C300 0 560 150 880 90 S1300 0 1440 40 L1440 0 L0 0Z" fill="url(#w1)" opacity=".7" filter="url(#soft)"/>
+<path d="M0 140 C260 60 520 230 860 150 S1280 60 1440 120 L1440 170 C1260 120 1040 230 820 220 S300 130 0 210Z" fill="url(#w1)" opacity=".6" filter="url(#soft)"/>
+<path d="M-20 520 C200 380 420 460 640 420 S1100 300 1460 380 L1460 470 C1150 400 900 520 640 520 S240 470 -20 610Z" fill="url(#w3)" opacity=".65" filter="url(#soft)"/>
+<path d="M1000 260 C1150 300 1300 420 1460 380 L1460 620 C1330 560 1200 470 1060 470Z" fill="url(#w3)" opacity=".45" filter="url(#soft)"/>
+<path d="M-20 700 C260 640 560 780 900 720 S1300 620 1460 680 L1460 800 C1240 740 980 850 720 840 S220 760 -20 820Z" fill="url(#w1)" opacity=".7" filter="url(#soft)"/>
+<path d="M-20 760 C300 700 600 840 940 790 S1320 700 1460 740" stroke="url(#w2)" stroke-width="22" fill="none" opacity=".9" filter="url(#soft)"/>
+<path d="M-20 880 C320 820 620 960 980 900 S1320 820 1460 860 L1460 1000 L-20 1000Z" fill="url(#w3)" opacity=".65" filter="url(#soft)"/>
+<path d="M-20 170 C300 100 560 250 900 180 S1300 100 1460 150" stroke="url(#w2)" stroke-width="18" fill="none" opacity=".9" filter="url(#soft)"/>
+</svg>
+<section class="how" aria-labelledby="howTitle">
+  <h2 id="howTitle">How a heart becomes a <span class="u">date.<svg viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C40 5 80 4 117 9" stroke="#f29a1f" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h2>
+  <div class="duo">
+    <svg class="string" aria-hidden="true"><path id="strPath"/></svg>
+    <div class="item">
+      <div class="blob a"><div class="img" role="img" aria-label="A woman smiling at her phone"></div></div>
+        <div class="dk" aria-label="Example of AI reply suggestions">
+          <div class="bubble">When did you last try something totally new?</div>
+          <div class="ai-l"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#gGold)"><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(14.5 13) scale(.85)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(5.5 6) scale(.42)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(6.5 18) scale(.36)"/></g></svg>AI replies for you</div>
+          <div class="ai"><i>AI</i><span>Signing up here, honestly! What about you, what surprised you lately?</span></div>
+          <div class="ai"><i>AI</i><span>Last month: salsa class. Two left feet, zero regrets.</span></div>
+        </div>
+      <div class="txt"><svg class="spark-lines" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 22 L10 10 M14 24 L24 12 M18 28 L28 24" stroke="#f2b33b" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Find your <span class="orange">opening line.</span></h3>
+        <p>No typing, just tapping. Pick a quick message, or let AI suggest replies that actually answer your match.</p></div>
+    </div>
+    <div class="item">
+      <div class="blob b"><div class="img" role="img" aria-label="A couple walking past a flower market"></div></div>
+        <div class="dk rw" aria-label="You met in person: your 1 heart back plus 3 from your match makes 4">
+          <div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#gGold)"><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(14.5 13) scale(.85)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(5.5 6) scale(.42)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(6.5 18) scale(.36)"/></g></svg><span>You met in person! You get your heart back, or <b>even more hearts:</b></span></div>
+          <div class="sum"><div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>1</b><small>your heart back</small></div><span class="op">+</span><div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>3</b><small>from your match</small></div><span class="op">=</span><div><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>4</b><small>yours to keep</small></div></div>
+        </div>
+      <div class="txt"><h3>Meet in person. Get your heart back, <span class="orange">plus theirs.</span></h3>
+        <p>Create a date, meet in person, and confirm it to close the date: <b>you get your heart back, plus every heart your match gave you.</b></p></div>
     </div>
   </div>
 </section>
-
-<!-- ============ HOW A HELLO BECOMES A DATE ============ -->
-<section class="hom-story-wrap">
-  <div class="hom-wrap">
-    <h2 class="hom-bighead">How a heart becomes a <span class="hom-mark hom-mark--purple">date.</span></h2>
-
-    <div class="hom-story-grid">
-
-      <article class="hom-story">
-        <figure class="hom-photo hom-photo--blob-a"><img src="assets/img/story-opening-line.jpg" alt="A smiling woman reading a message on her phone in the street" loading="lazy" decoding="async"></figure>        <div class="hom-story__copy">
-          <h3>Find your<br><span class="hom-mark hom-mark--purple">opening line.</span></h3>
-          <p>No typing, just tapping. Pick a quick message, or let AI suggest replies that actually answer your match.</p>
-        </div>
-        <div class="hom-card hom-card--chat">
-          <p class="hom-card__bubble">When did you last try something totally new?</p>
-          <p class="hom-card__label"><span aria-hidden="true">&#10022;</span> AI replies for you</p>
-          <p class="hom-card__ai"><b>AI</b> Signing up here, honestly! What about you, what surprised you lately?</p>
-          <p class="hom-card__ai"><b>AI</b> Last month: salsa class. Two left feet, zero regrets.</p>
-        </div>
-      </article>
-
-      <article class="hom-story hom-story--reverse">
-        <figure class="hom-photo hom-photo--blob-b"><img src="assets/img/story-meet-in-person.jpg" alt="A couple walking together past a flower market" loading="lazy" decoding="async"></figure>        <div class="hom-story__copy">
-          <h3>Meet in person.<br>Get your heart back, <span class="hom-mark">plus theirs.</span></h3>
-          <p>Create a date, meet in person, and confirm it to close the date: <b>you get your heart back, plus every heart your match gave</b> you.</p>
-        </div>
-        <div class="hom-card hom-card--hearts">
-          <p class="hom-card__label"><span aria-hidden="true">&#10022;</span> You met in person! You get your heart back, or even more hearts:</p>
-          <div class="hom-hearts">
-            <div><strong><i aria-hidden="true">&#9829;</i>1</strong><small>your heart back</small></div>
-            <span class="hom-hearts__op" aria-hidden="true">+</span>
-            <div><strong><i aria-hidden="true">&#9829;</i>3</strong><small>from your match</small></div>
-            <span class="hom-hearts__op" aria-hidden="true">=</span>
-            <div><strong><i aria-hidden="true">&#9829;</i>4</strong><small>yours to keep</small></div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-  <div class="hom-heartline" aria-hidden="true">
-  <svg class="hom-heartline__svg" viewBox="0 190 1901 176" fill="none" focusable="false">
-    <defs>
-      <linearGradient id="hom-line-color" x1="0" y1="0" x2="1901" y2="0" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#865ee4"/>
-        <stop offset="1" stop-color="#845ce4"/>
-      </linearGradient>
-      <filter id="hom-line-shadow" x="-20" y="175" width="1941" height="200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur"/>
-        <feOffset in="blur" dy="3" result="offset"/>
-        <feFlood flood-color="#7548d3" flood-opacity="0.18" result="color"/>
-        <feComposite in="color" in2="offset" operator="in" result="shadow"/>
-        <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <path d="M 0 352.13
-C 125.05 351.09 224.88 304.14 353.17 303.5
-C 526.41 302.64 699.87 309.86 872.91 301.28
-C 925.44 298.68 980.26 277.36 1027.03 274.27
-C 1209.63 262.2 1393.97 257.11 1576.04 275.57
-C 1636.93 281.75 1690.29 287.3 1727.74 279.98
-C 1756.32 260.97 1777.74 244.21 1777.58 223.99
-C 1777.16 210.22 1767.88 198.42 1752.64 198.7
-C 1742.37 198.1 1729.83 207.61 1727.86 219.18
-C 1724.52 207.84 1713.95 198.29 1702.32 198.68
-C 1687.16 198.57 1677.99 210.4 1677.61 223.88
-C 1677.35 243.96 1697.85 260.27 1728.54 280.79
-C 1752.94 291.96 1793.57 278.77 1818.7 263.57
-C 1844.75 247.62 1876.03 217.26 1901.56 200.71"
-          class="hom-heartline__draw"
-          stroke="url(#hom-line-color)" stroke-width="3.6" stroke-linecap="round"
-          stroke-linejoin="round" filter="url(#hom-line-shadow)"/>
-    <!-- the heart loop again, on top, so it can glow once the line has drawn
-         through it; purely decorative and invisible without the animation -->
-    <path class="hom-heartline__pulse"
-          d="M 1727.74 279.98
-C 1756.32 260.97 1777.74 244.21 1777.58 223.99
-C 1777.16 210.22 1767.88 198.42 1752.64 198.7
-C 1742.37 198.1 1729.83 207.61 1727.86 219.18
-C 1724.52 207.84 1713.95 198.29 1702.32 198.68
-C 1687.16 198.57 1677.99 210.4 1677.61 223.88
-C 1677.35 243.96 1697.85 260.27 1728.54 280.79"
-          stroke="#a97bff" stroke-width="7" stroke-linecap="round"
-          stroke-linejoin="round" opacity="0"/>
-  </svg>
-</div></section>
-
-<!-- ============ THE 3-STEP DATE ============ -->
-<section class="hom-steps-wrap">
-  <div class="hom-wrap">
-    <div class="hom-steps">
-      <div class="hom-steps__intro">
-        <h2>The 3-step <span class="hom-mark">date.</span></h2>
-        <p>Send a heart to say hello, let AI help you talk, then meet and close the date with your match&rsquo;s HOM code.</p>
-      </div>
-
-      <ol class="hom-steps__list">
-        <li>
-          <div class="hom-steptile"><span aria-hidden="true">&#128155;</span> Heart</div>
-          <p>Send a heart<br>to say hello.</p>
-        </li>
-        <li class="hom-steps__arrow" aria-hidden="true">&#8594;</li>
-        <li>
-          <div class="hom-steptile"><span aria-hidden="true">&#10022;</span> AI chat</div>
-          <p>Chat with AI help<br>to plan your date.</p>
-        </li>
-        <li class="hom-steps__arrow" aria-hidden="true">&#8594;</li>
-        <li>
-          <div class="hom-steptile"><span aria-hidden="true">&#128205;</span> HOM code</div>
-          <p>Meet in person and<br>confirm with a HOM code.</p>
-        </li>
-      </ol>
-    </div>
+<section class="steps" aria-labelledby="stepsTitle">
+  <div class="intro"><h3 id="stepsTitle">The 3-step date<span class="dot">.</span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C30 3 70 2 98 6" stroke="#f29a1f" stroke-width="4" fill="none" stroke-linecap="round"/></svg></h3><p>Send a heart to show interest, let AI help you talk, then meet and close the date with your match&rsquo;s HOM code.</p></div>
+  <span class="vline"></span>
+  <div class="tiles">
+    <div class="tile"><div class="box"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#f2b33b"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span>Heart</div><p>Send a heart<br>to show interest.</p></div>
+    <span class="arr">→</span>
+    <div class="tile"><div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#gGold)"><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(14.5 13) scale(.85)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(5.5 6) scale(.42)"/><path d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10 Z" transform="translate(6.5 18) scale(.36)"/></g></svg></span>AI chat</div><p>Chat with AI help<br>to plan your date.</p></div>
+    <span class="arr">→</span>
+    <div class="tile"><div class="box"><span class="ic">📍</span>HOM code</div><p>Meet in person and<br>confirm with a HOM code.</p></div>
   </div>
 </section>
+</div>
 
-<section class="hom-ctaband">
-  <div class="hom-ctaband__art" aria-hidden="true">
-    <svg viewBox="0 0 620 300" preserveAspectRatio="xMidYMid slice" focusable="false">
-      <g fill="none" stroke="#cbaaff" stroke-opacity=".42" stroke-width="2.2" stroke-linejoin="round">
-        <path transform="translate(84 44) rotate(-6) scale(2.05)" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
-        <path transform="translate(236 18) rotate(4) scale(2.55)" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hom-wrap hom-ctaband__inner">
-    <div>
-      <p class="hom-eyebrow hom-eyebrow--light">YOUR STORY STARTS HERE</p>
-      <h2>Ready for a little <span class="hom-mark">more than a hello?</span></h2>
-      <p>Good conversations can lead to great connections.</p>
-    </div>
-    <a class="hom-btn hom-btn--gold" href="https://heartonme.com/app/">Join now, it’s free <span aria-hidden="true">&#8599;</span></a>
-  </div>
-</section>
-</main>
+<footer class="foot"><a href="privacy.html">Privacy Policy</a> · <a href="age-policy.html">Age Policy</a> · © 2026 HeartOnMe. All Rights Reserved.<span class="ai-note">Photos are AI-generated and for illustration only.</span></footer>
 
-<footer class="hom-footer">
-  <div class="hom-wrap hom-footer__top">
-    <div class="hom-footer__brand">
-      <a class="hom-brand hom-brand--light" href="index.html">
-        <img src="assets/heart.png" alt="" width="28" height="28">
-        <span>Heart<em>On</em>Me</span>
-      </a>
-      <p>From first heart to first date.</p>
-    </div>
+<script>
+  (function(){
+    var nav=document.querySelector('.navbar'),btn=nav&&nav.querySelector('.w-nav-button');
+    if(!btn)return;
+    btn.setAttribute('role','button');btn.setAttribute('tabindex','0');btn.setAttribute('aria-label','Menu');
+    function t(){var o=nav.classList.toggle('nav-open');btn.setAttribute('aria-expanded',o);}
+    btn.addEventListener('click',t);
+    btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+  })();
+</script>
+<script>
+  // Early-bird VIP counter from public/launch (earlyVip.given / places). The strip hides when all places are gone.
+  (function(){
+    var URL='https://firestore.googleapis.com/v1/projects/heartonme-ce5bf/databases/(default)/documents/public/launch';
+    function num(f){return f?Number(f.integerValue||f.doubleValue||0):0;}
+    fetch(URL).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var f=d.fields||{};
+      var ev=(f.earlyVip&&f.earlyVip.mapValue&&f.earlyVip.mapValue.fields)||{};
+      var places=num(ev.places)||300, given=num(ev.given), vipLeft=Math.max(places-given,0);
+      if(!vipLeft){document.getElementById('vipbox').hidden=true;}
+      else{
+        document.getElementById('vipLeft').textContent=vipLeft;
+        document.getElementById('vipLeftRow').hidden=false;
+        requestAnimationFrame(function(){document.getElementById('vipBar').style.width=Math.min(100,vipLeft/places*100)+'%';});
+      }
+      if(f.open&&f.open.booleanValue){
+        document.getElementById('mainBtn').textContent='Open the web app';
+        document.getElementById('navBtn').textContent='Open Web App';
+      }
+    }).catch(function(){});
+    document.getElementById('inviteBtn').addEventListener('click',function(){
+      var data={title:'HeartOnMe',text:'HeartOnMe is opening soon. Join with me so we open sooner 💛',url:'https://heartonme.com/'};
+      if(navigator.share){navigator.share(data).catch(function(){});return;}
+      var done=function(){var c=document.getElementById('copied');c.classList.add('show');setTimeout(function(){c.classList.remove('show');},1800);};
+      if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+data.url).then(done,function(){});}
+    });
+  })();
+</script>
 
-    <nav class="hom-footer__nav" aria-label="Footer">
-            <a href="index.html">Home</a>
-            <a href="web-app.html">Web App</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="help.html">Help</a>
-            <a href="age-policy.html">Age Policy</a>
-          </nav>
-
-    <a class="hom-totop" href="#top" aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a>
-  </div>
-
-  <div class="hom-wrap hom-footer__bottom">
-    <p>&copy; 2026 HeartOnMe. All Rights Reserved.</p>
-    <p class="hom-footer__legal">
-      <a href="privacy.html">Privacy Policy</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="age-policy.html">Age Policy</a>
-    </p>
-  </div>
-</footer>
-
-<script src="assets/main.js" defer></script>
+<script>
+  // Purple string with a heart loop that connects the two dark cards (desktop only).
+  (function(){
+    var duo=document.querySelector('.duo'),p=document.getElementById('strPath');
+    if(!duo||!p)return;
+    function draw(){
+      if(innerWidth<1000){p.setAttribute('d','');return;}
+      var d=duo.getBoundingClientRect(),c=duo.querySelectorAll('.dk');if(c.length<2)return;
+      var a=c[0].getBoundingClientRect(),b=c[1].getBoundingClientRect();
+      var svg=p.ownerSVGElement,L=d.left;svg.style.left=(-L)+'px';svg.style.width=document.documentElement.clientWidth+'px';
+      var ax=a.left,ar=a.right,ay=a.top-d.top+a.height*.55;
+      var bx=b.left,br=b.right,by=b.top-d.top+b.height*.5,W=document.documentElement.clientWidth;
+      var hx=br+Math.max(62,Math.min(120,(W-br)*.5)),hy=by-26;
+      var path='M-10 '+(ay+40)+' C'+(ax*.4)+' '+(ay+40)+' '+(ax*.6)+' '+ay+' '+(ax+30)+' '+ay+
+        ' M'+(ar-30)+' '+ay+' C'+(ar+40)+' '+ay+' '+(bx-40)+' '+by+' '+(bx+30)+' '+by+
+        ' M'+(br-30)+' '+by+' C'+(br+20)+' '+(by+4)+' '+(hx-34)+' '+(hy+40)+' '+hx+' '+(hy+32)+
+        ' C'+(hx-12)+' '+(hy+24)+' '+(hx-42)+' '+(hy+6)+' '+(hx-40)+' '+(hy-14)+
+        ' C'+(hx-38)+' '+(hy-38)+' '+(hx-6)+' '+(hy-40)+' '+hx+' '+(hy-16)+
+        ' C'+(hx+6)+' '+(hy-40)+' '+(hx+38)+' '+(hy-38)+' '+(hx+40)+' '+(hy-14)+
+        ' C'+(hx+42)+' '+(hy+6)+' '+(hx+12)+' '+(hy+24)+' '+hx+' '+(hy+32)+
+        ' C'+(hx+14)+' '+(hy+42)+' '+(hx+56)+' '+(hy+34)+' '+(hx+86)+' '+(hy+10)+
+        ' C'+(hx+110)+' '+(hy-8)+' '+(W-10)+' '+(hy-26)+' '+(W+20)+' '+(hy-46);
+      p.setAttribute('d',path);
+    }
+    addEventListener('load',draw);addEventListener('resize',draw);draw();
+  })();
+</script>
 </body>
 </html>
