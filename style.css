@@ -5,6 +5,8 @@
    blob-shaped photos and the "how a hello becomes a date" layout (B).
    ========================================================================== */
 
+[hidden]{display:none !important}
+
 :root{
   --purple-900:#2a0e4f;
   --purple-800:#3b1370;

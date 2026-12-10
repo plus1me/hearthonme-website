@@ -78,6 +78,35 @@
     });
   }
 
+  /* ====================================================================
+     VIP counter: places left, live from Firestore public/launch
+     (earlyVip.places - earlyVip.given). The meter stays hidden until the
+     number arrives, and the whole strip hides once every place is taken.
+     ==================================================================== */
+  var vipBox = document.getElementById('vipbox');
+  if (vipBox && window.fetch) {
+    var VIP_URL = 'https://firestore.googleapis.com/v1/projects/heartonme-ce5bf/databases/(default)/documents/public/launch';
+    var vipNum = function (f) { return f ? Number(f.integerValue || f.doubleValue || 0) : 0; };
+    fetch(VIP_URL).then(function (r) {
+      if (!r.ok) { throw new Error(r.status); }
+      return r.json();
+    }).then(function (d) {
+      var f = d.fields || {};
+      var ev = (f.earlyVip && f.earlyVip.mapValue && f.earlyVip.mapValue.fields) || {};
+      var places = vipNum(ev.places) || 300;
+      var left = Math.max(places - vipNum(ev.given), 0);
+      if (!left) { vipBox.hidden = true; return; }
+
+      var strip = vipBox.querySelector('.hom-vip');
+      var num = document.getElementById('vipLeft');
+      strip.style.setProperty('--fill', Math.min(100, left / places * 100) + '%');
+      num.textContent = left;
+      document.getElementById('vipLeftRow').hidden = false;
+      // strip already on screen: count up now (otherwise reveal() does it)
+      if (animate && strip.classList.contains('is-in')) { num.textContent = '0'; countUp(num, left, 1400); }
+    }).catch(function () { /* offline or blocked: the meter just stays hidden */ });
+  }
+
   if (!animate) { return; }
 
   /* ====================================================================
@@ -208,13 +237,9 @@
   });
 
   /* ====================================================================
-     7. VIP meter: remember the target width, then count the number up
+     7. VIP meter: count the number up (the bar width is --fill, set by
+        the VIP counter above)
      ==================================================================== */
-  var vip = document.querySelector('.hom-vip');
-  if (vip) {
-    var fill = vip.querySelector('.hom-vip__bar span');
-    if (fill) { vip.style.setProperty('--fill', fill.style.width || '82%'); }
-  }
 
   function countUp(el, target, duration) {
     var start = null;

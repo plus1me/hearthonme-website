@@ -135,7 +135,7 @@ if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){
 </div></section>
 
 <!-- ============ VIP BANNER ============ -->
-<section class="hom-vip-wrap">
+<section class="hom-vip-wrap" id="vipbox">
     <div class="hom-wave hom-wave--flip" aria-hidden="true">
   <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
     <path fill="#cbaaf7" fill-opacity=".55" d="M0 58c180 62 352-34 540 6s286 84 486 46 274-66 414-92v122H0Z"/>
@@ -146,8 +146,8 @@ if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){
     <div class="hom-vip">
       <span class="hom-vip__badge"><span aria-hidden="true">&#9733;</span> VIP</span>
       <p class="hom-vip__text">First 300 members get <em>a week of VIP free</em></p>
-      <div class="hom-vip__meter">
-        <p><strong>294</strong> places left</p>
+      <div class="hom-vip__meter" id="vipLeftRow" hidden>
+        <p><strong id="vipLeft"></strong> places left</p>
         <div class="hom-vip__bar"><span></span></div>
       </div>
     </div>
