@@ -1,0 +1,23 @@
+/* TEAM */
+
+    Design and development: Zambezi Creative
+    Site: zambezicreative.com
+
+/* SITE */
+
+    Name: HeartOnMe
+    Tagline: From first heart to first date.
+    Standards: HTML5, CSS3, progressive enhancement
+    Components: static HTML, vanilla JavaScript, inline SVG
+    Software: hand-written, no framework and no CMS
+    Doctype: HTML5
+    Language: English
+
+/* NOTES */
+
+    No build step and no JavaScript framework: the pages are plain static HTML
+    that share one stylesheet (style.css) and one script (assets/main.js). Everything still
+    reads and works with JavaScript switched off — the scroll animations are an
+    enhancement, and they stand down for prefers-reduced-motion.
+
+    Photography is licensed stock, compressed to progressive JPEG.

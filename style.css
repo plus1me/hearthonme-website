@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   HeartOnMe - 2026 redesign
+   Palette and shapes follow the approved HeartOnMeA / HeartOnMeB designs:
+   purple-left hero (A), smooth lavender waves (B), heart line (A),
+   blob-shaped photos and the "how a hello becomes a date" layout (B).
+   ========================================================================== */
+
+:root{
+  --purple-900:#2a0e4f;
+  --purple-800:#3b1370;
+  --purple-700:#5b21b6;
+  --purple-600:#6d28d9;
+  --purple-500:#8b5cf6;
+  --purple-300:#c4a7fb;
+  --purple-100:#ede3ff;
+  --purple-50:#f7f1ff;
+
+  --gold-600:#d98211;
+  --gold-500:#f0a01c;
+  --gold-400:#fbbf24;
+  --gold-200:#fde8bb;
+
+  --ink:#1a1226;
+  --ink-soft:#453a56;
+  --muted:#6b6478;
+  --line:#e8e0f3;
+  --white:#fff;
+
+  --shadow-sm:0 6px 18px rgba(42,14,79,.07);
+  --shadow-md:0 16px 40px rgba(42,14,79,.10);
+  --shadow-lg:0 28px 70px rgba(42,14,79,.18);
+
+  --r-sm:14px;
+  --r-md:22px;
+  --r-lg:30px;
+
+  --font-head:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;
+  --font-body:'Inter','Segoe UI',Arial,sans-serif;
+
+  --wrap:1180px;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.65 var(--font-body);
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--purple-600);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--font-head);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0 0 .5em}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.1em;padding-left:1.25em}
+address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px;border-radius:4px}
+
+.hom-wrap{width:min(var(--wrap),92%);margin-inline:auto}
+.hom-wrap--narrow{width:min(820px,92%)}
+
+.hom-skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--white);
+  padding:12px 18px;border-radius:30px;box-shadow:var(--shadow-md);font-weight:700}
+.hom-skip:focus{left:16px}
+
+/* ---------- type helpers ---------- */
+.hom-eyebrow{font:800 11.5px/1 var(--font-head);letter-spacing:.17em;color:var(--purple-600);
+  text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:9px}
+.hom-eyebrow--light{color:#d9c3ff}
+.hom-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-400);flex:none}
+
+.hom-kicker{font:800 11.5px/1 var(--font-head);letter-spacing:.17em;color:var(--purple-600);
+  text-transform:uppercase;margin:0 0 16px}
+.hom-kicker span{color:var(--gold-500)}
+
+.hom-lead{color:var(--muted);font-size:17.5px;max-width:62ch;margin-inline:auto}
+.hom-finenote{color:var(--muted);font-size:14.5px}
+.hom-finenote--center{text-align:center;max-width:70ch;margin-inline:auto}
+
+/* The gold brush stroke under a highlighted word (from both designs). */
+.hom-mark{position:relative;color:var(--gold-600);white-space:nowrap}
+.hom-mark::after{content:"";position:absolute;left:-.05em;right:-.07em;bottom:-.14em;height:.2em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14.5c42-6.2 96-9.4 150-9.1 48 .3 100 3.6 146 9.4-30-1.2-70-3.1-112-3.9-58-1.1-120 .3-184 3.6Z' fill='%23f5a524'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  pointer-events:none}
+.hom-mark--purple{color:var(--purple-600)}
+.hom-hero .hom-mark,.hom-pagehero .hom-mark,.hom-ctaband .hom-mark{color:#ffc960}
+
+.hom-textlink{font-weight:700;color:var(--purple-600);white-space:nowrap}
+.hom-textlink:hover{color:var(--purple-700)}
+
+/* ---------- buttons ---------- */
+.hom-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  font:700 15px/1 var(--font-head);border-radius:999px;padding:16px 26px;border:2px solid transparent;
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.hom-btn:hover{transform:translateY(-2px);text-decoration:none}
+.hom-btn--lg{padding:19px 32px;font-size:16px}
+.hom-btn--purple{background:linear-gradient(118deg,var(--purple-500),var(--purple-700));color:var(--white);
+  box-shadow:0 12px 26px rgba(109,40,217,.32)}
+.hom-btn--purple:hover{box-shadow:0 16px 34px rgba(109,40,217,.42)}
+.hom-btn--gold{background:linear-gradient(118deg,var(--gold-400),var(--gold-500));color:#3a2305;
+  box-shadow:0 12px 26px rgba(217,130,17,.3)}
+.hom-btn--white{background:var(--white);color:var(--ink);box-shadow:var(--shadow-sm)}
+.hom-btn--ghost{background:transparent;border-color:var(--purple-300);color:var(--purple-700)}
+.hom-btn--ghost:hover{background:var(--purple-50)}
+
+.hom-actions{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px}
+/* On the 404 page this sits on the same element as .hom-wrap, and the
+   shorthand margin above wipes out the wrap's margin-inline:auto - which left
+   the two buttons centred inside a box that was itself pinned to the left.
+   Putting the auto margins back centres them on the page. */
+.hom-actions--center{justify-content:center;margin-inline:auto;padding-block:10px 60px}
+
+/* ---------- header ---------- */
+.hom-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hom-header__inner{width:min(1320px,94%);margin-inline:auto;height:76px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px}
+
+.hom-brand{display:inline-flex;align-items:center;gap:9px;font:800 23px/1 var(--font-head);
+  letter-spacing:-.045em;color:var(--purple-600)}
+.hom-brand:hover{text-decoration:none}
+.hom-brand img{width:30px;height:30px;object-fit:contain}
+.hom-brand em{font-style:normal;color:var(--purple-500)}
+.hom-brand--light{color:var(--white)}
+.hom-brand--light em{color:var(--purple-300)}
+
+.hom-nav{display:flex;align-items:center;gap:clamp(12px,1.5vw,24px)}
+.hom-nav ul{display:flex;align-items:center;gap:clamp(12px,1.5vw,24px);list-style:none;margin:0;padding:0}
+.hom-nav a{font:600 14px/1 var(--font-body);color:var(--ink-soft);padding:10px 0;white-space:nowrap}
+.hom-nav a:hover{color:var(--purple-600);text-decoration:none}
+.hom-nav a[aria-current=page]{color:var(--purple-600);font-weight:700}
+.hom-nav__cta{padding:12px 22px;font-size:14px;flex:none}
+
+.hom-burger{display:none;width:46px;height:42px;background:none;border:1px solid var(--line);
+  border-radius:12px;cursor:pointer;padding:11px 12px;flex-direction:column;justify-content:space-between}
+.hom-burger span{display:block;height:2px;background:var(--purple-700);border-radius:2px;
+  transition:transform .22s ease,opacity .22s ease}
+.hom-burger[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.hom-burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.hom-burger[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* ---------- waves ---------- */
+.hom-wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0;pointer-events:none}
+.hom-wave svg{display:block;width:100%;height:clamp(64px,8vw,130px)}
+.hom-wave--flip{bottom:auto;top:-1px;transform:scaleY(-1)}
+
+/* ---------- heart line (from HeartOnMeA) - see the DESIGN UPDATE block ---------- */
+
+/* ==========================================================================
+   HOME - hero
+   ========================================================================== */
+.hom-hero{position:relative;overflow:hidden;background:var(--purple-900);color:var(--white);
+  padding:clamp(56px,7vw,86px) 0 clamp(110px,13vw,180px)}
+.hom-hero__bg{position:absolute;inset:0;
+  background:
+    radial-gradient(900px 620px at 8% 12%,rgba(139,92,246,.52),transparent 62%),
+    radial-gradient(820px 560px at 92% 78%,rgba(192,132,252,.34),transparent 60%),
+    linear-gradient(104deg,#2a0e4f 0%,#3b1370 44%,#4c1d95 100%)}
+
+.hom-hero .hom-brushes{z-index:0;opacity:.72}
+.hom-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(28px,4vw,60px);align-items:center}
+
+.hom-hero__copy h1{font-size:clamp(42px,5.6vw,74px);letter-spacing:-.05em;margin:0 0 22px}
+.hom-hero__lead{font-size:clamp(16.5px,1.5vw,19.5px);color:#ece2fb;max-width:36ch;margin-bottom:30px}
+.hom-hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+
+.hom-pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.hom-pills li{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);
+  color:#36244a;font:600 13px/1 var(--font-body);border-radius:999px;padding:11px 16px}
+.hom-pills__ico{color:var(--gold-500)}
+.hom-pills__ico--red{color:#ef4444}
+
+.hom-hero__media{position:relative}
+
+/* Date card floating over the hero photo */
+.hom-datecard{position:absolute;right:-4%;bottom:-6%;width:min(310px,88%);
+  background:rgba(23,16,36,.94);border:1px solid rgba(255,255,255,.22);border-radius:var(--r-md);
+  padding:18px 20px;box-shadow:var(--shadow-lg);backdrop-filter:blur(6px)}
+.hom-datecard__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hom-datecard strong{display:block;font:800 17px/1.2 var(--font-head)}
+.hom-datecard small{display:block;color:#c3b6d2;font-size:13px;margin-top:3px}
+.hom-datecard__note{font-size:12.5px;color:#e4d9f2;margin:16px 0 10px;text-align:center}
+.hom-chip{display:inline-block;border-radius:999px;padding:6px 12px;font:700 11px/1 var(--font-head)}
+.hom-chip--green{background:#17422f;color:#86efac}
+
+.hom-code{display:flex;gap:8px;justify-content:center}
+.hom-code span{width:38px;height:42px;display:grid;place-items:center;border:1.5px solid var(--purple-500);
+  border-radius:10px;font:800 16px/1 var(--font-head);color:var(--white)}
+.hom-code .is-empty{border-style:dashed;border-color:rgba(196,167,251,.5)}
+
+/* ---------- photo slots ---------- */
+.hom-photo{margin:0;position:relative;overflow:hidden;background:var(--purple-100);
+  box-shadow:var(--shadow-md)}
+.hom-photo img{width:100%;height:100%;object-fit:cover}
+.hom-photo--soft{border-radius:var(--r-lg)}
+/* Leaf-shaped photo slots, as in HeartOnMeB: two opposite corners deeply rounded. */
+.hom-photo--blob-hero{border-radius:38px 150px 38px 150px;aspect-ratio:5/4}
+.hom-photo--blob-a{border-radius:120px 30px 120px 30px;aspect-ratio:4/5}
+.hom-photo--blob-b{border-radius:30px 120px 30px 120px;aspect-ratio:4/5}
+
+.hom-photo__ph{display:grid;place-content:center;gap:6px;text-align:center;width:100%;height:100%;
+  min-height:260px;padding:24px;background:
+    repeating-linear-gradient(135deg,var(--purple-50) 0 16px,var(--purple-100) 16px 32px);
+  color:var(--purple-700);font:600 12.5px/1.5 var(--font-body);word-break:break-word}
+.hom-photo__ph b{display:block;font:800 15px/1 var(--font-head);letter-spacing:.08em;text-transform:uppercase}
+/* sits in the shallow corner so the deep leaf radius never clips it */
+.hom-photo__badge{position:absolute;top:18px;right:18px;background:rgba(23,16,36,.86);color:var(--gold-400);
+  font:700 11px/1 var(--font-head);letter-spacing:.08em;padding:8px 13px;border-radius:999px}
+
+/* ---------- VIP banner ---------- */
+.hom-vip-wrap{background:linear-gradient(180deg,#fff,var(--purple-50));padding:8px 0 44px;position:relative}
+.hom-vip{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap;
+  background:linear-gradient(100deg,#fff7e6,#fdeccb);border:1px solid #f6dcae;
+  border-radius:var(--r-lg);padding:20px clamp(20px,3vw,34px);box-shadow:var(--shadow-sm);
+  /* it used to be pulled up 54px, which left its top half lying on the dark
+     purple; it now sits below that edge, on the lavender wave */
+  margin-top:16px}
+.hom-vip__badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--gold-400);
+  font:800 12px/1 var(--font-head);letter-spacing:.1em;padding:10px 16px;border-radius:999px;flex:none}
+.hom-vip__text{font:800 clamp(17px,2vw,23px)/1.2 var(--font-head);letter-spacing:-.03em;margin:0;flex:1 1 280px}
+.hom-vip__text em{font-style:normal;color:var(--gold-600)}
+.hom-vip__meter{display:flex;align-items:center;gap:16px;flex:1 1 260px;
+  border-left:1px solid #eccf9d;padding-left:clamp(14px,2vw,28px)}
+.hom-vip__meter p{margin:0;font-size:14.5px;color:#6b5330;white-space:nowrap}
+.hom-vip__meter strong{font:800 19px/1 var(--font-head);color:var(--ink)}
+.hom-vip__bar{flex:1;height:10px;background:#f3ddb8;border-radius:999px;overflow:hidden;min-width:90px}
+.hom-vip__bar span{display:block;width:var(--fill,82%);height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-400),var(--gold-600))}
+
+/* ---------- "How a hello becomes a date" (HeartOnMeB layout) ---------- */
+.hom-story-wrap{position:relative;padding:clamp(40px,6vw,70px) 0 0;
+  background:linear-gradient(180deg,var(--purple-50),#fff 55%)}
+.hom-bighead{text-align:center;font-size:clamp(32px,4.6vw,60px);letter-spacing:-.045em;
+  margin:0 0 clamp(36px,5vw,62px)}
+
+.hom-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.4vw,52px)}
+.hom-story{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);
+  gap:clamp(18px,2.4vw,30px);align-items:start;padding-bottom:clamp(104px,11vw,140px)}
+.hom-story__copy{padding-top:clamp(8px,2vw,26px)}
+.hom-story__copy h3{font-size:clamp(22px,2.5vw,31px);letter-spacing:-.045em;margin:0 0 14px}
+.hom-story__copy p{color:var(--ink-soft);font-size:15.5px;line-height:1.62;margin:0}
+
+/* dark floating cards that overlap the photos */
+.hom-card{position:absolute;bottom:0;left:3%;width:min(92%,460px);background:#1b1327;color:var(--white);
+  border:2px solid var(--white);border-radius:var(--r-md);padding:16px 18px;
+  box-shadow:var(--shadow-lg);font-size:13px}
+.hom-card--static{position:static;width:auto;margin:0}
+.hom-card__label{color:var(--gold-400);font:700 12.5px/1.45 var(--font-head);margin:0 0 10px}
+.hom-card__bubble{background:#2d2140;border-radius:12px;padding:10px 13px;margin:0 0 12px;color:#e9e1f4}
+.hom-card__ai{display:flex;align-items:flex-start;gap:9px;background:#2d2140;border-radius:12px;
+  padding:10px 13px;margin:0 0 8px;color:#efe8f8;line-height:1.45}
+.hom-card__ai:last-child{margin-bottom:0}
+.hom-card__ai b{flex:none;background:var(--purple-600);color:#fff;border-radius:7px;
+  font:800 10.5px/1 var(--font-head);padding:5px 7px;margin-top:1px}
+.hom-card__ai small{display:block;color:#b9a9cf;font-size:11px;margin-top:4px}
+.hom-card__foot{margin:12px 0 0;color:#86efac;font-size:12px;text-align:center}
+
+.hom-hearts{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,1.6vw,20px);
+  text-align:center}
+.hom-hearts strong{display:block;font:800 clamp(19px,2.2vw,25px)/1 var(--font-head);color:var(--gold-400)}
+.hom-hearts small{display:block;color:#c9bada;font-size:11px;margin-top:6px}
+.hom-hearts__op{font:800 18px/1 var(--font-head);color:#fff;opacity:.7;padding-top:4px}
+
+/* ---------- 3-step date ---------- */
+.hom-steps-wrap{padding:clamp(10px,2vw,24px) 0 clamp(54px,7vw,86px)}
+.hom-steps{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);
+  align-items:center;background:linear-gradient(118deg,var(--purple-50),#f1e7ff);
+  border:1px solid var(--purple-100);border-radius:var(--r-lg);padding:clamp(26px,3.4vw,42px)}
+.hom-steps__intro{border-right:1px solid var(--purple-300);padding-right:clamp(16px,2.4vw,32px)}
+.hom-steps__intro h2{font-size:clamp(26px,3vw,38px);margin:0 0 12px}
+.hom-steps__intro p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.55}
+
+.hom-steps__list{display:flex;align-items:flex-start;justify-content:space-between;
+  gap:clamp(8px,1.5vw,18px);list-style:none;margin:0;padding:0}
+.hom-steps__list>li{flex:1;text-align:center}
+.hom-steps__list>li.hom-steps__arrow{flex:none;align-self:center;color:var(--purple-500);
+  font-size:22px;padding-bottom:28px}
+.hom-steps__list p{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.hom-steptile{display:flex;flex-direction:column;align-items:center;gap:8px;background:#1b1327;
+  color:var(--white);border-radius:var(--r-sm);padding:18px 10px;font:800 14px/1 var(--font-head);
+  box-shadow:var(--shadow-sm)}
+.hom-steptile span{font-size:24px;line-height:1}
+
+/* ---------- closing CTA band ---------- */
+.hom-ctaband{position:relative;background:linear-gradient(104deg,#2a0e4f,#5b21b6);color:var(--white);
+  padding:clamp(44px,6vw,70px) 0}
+/* the line-art hearts sit between the gradient and the copy, held to the
+   right so they read behind the button rather than behind the heading */
+.hom-ctaband__art{position:absolute;top:0;bottom:0;right:0;width:min(58%,760px);
+  z-index:0;pointer-events:none;line-height:0}
+.hom-ctaband__art svg{width:100%;height:100%;display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 26%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 26%,#000 74%,transparent 100%)}
+.hom-ctaband__inner{position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(20px,3vw,44px);flex-wrap:wrap}
+.hom-ctaband h2{font-size:clamp(27px,3.4vw,44px);margin:0 0 10px}
+.hom-ctaband p{margin:0;color:#ded0f3}
+
+/* ==========================================================================
+   INNER PAGES
+   ========================================================================== */
+.hom-pagehero{position:relative;overflow:hidden;color:var(--white);
+  background:
+    radial-gradient(760px 520px at 85% 18%,rgba(167,110,250,.48),transparent 62%),
+    linear-gradient(104deg,#2a0e4f,#4c1d95);
+  padding:clamp(52px,6.5vw,82px) 0 clamp(94px,11vw,150px);
+  /* Every page hero stands the same height whatever its copy: the pages with
+     no lead paragraph were coming in a third shorter than the rest. The box is
+     sized to clear the longest lead at any width, and the copy is centred in
+     it so a short hero does not sit high. */
+  min-height:clamp(480px,43vw,560px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center}
+.hom-pagehero__title{font-size:clamp(34px,5vw,62px);letter-spacing:-.048em;margin:0 0 18px;max-width:18ch}
+.hom-pagehero__lead{color:#e6daf8;font-size:clamp(16px,1.4vw,18.5px);max-width:62ch;margin:0}
+.hom-pagehero--split .hom-pagehero__grid{display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(28px,4vw,56px);align-items:center;position:relative}
+.hom-pagehero--split .hom-pagehero__title{max-width:none}
+/* The web app hero carries a date card rather than a paragraph. To stand it at
+   exactly the height of the text heroes the hero's own padding comes in (the
+   bottom stays clear of the wave, which is clamp(64px,8vw,130px) tall) and the
+   card itself is compacted - every spacing inside it steps down a notch. The
+   type is untouched, so it still reads as the same card. */
+.hom-pagehero--split{padding:clamp(30px,3vw,42px) 0 clamp(88px,8.2vw,118px)}
+
+/* and the copy column loses its slack: the trailing margin under the fine
+   print was dead space, and the gaps between the blocks each step down */
+.hom-pagehero--split .hom-pagehero__title{font-size:clamp(32px,4.6vw,58px);margin-bottom:12px}
+.hom-pagehero--split .hom-eyebrow{margin-bottom:12px}
+.hom-pagehero--split .hom-actions{margin-bottom:15px}
+.hom-pagehero--split .hom-finenote{margin-bottom:0}
+
+.hom-pagehero--split .hom-datepanel{padding:clamp(15px,1.6vw,21px) clamp(18px,2vw,26px)}
+.hom-pagehero--split .hom-datepanel__head strong{margin-top:4px}
+.hom-pagehero--split .hom-datepanel__place{margin:8px 0 10px}
+.hom-pagehero--split .hom-datepanel__grid{gap:10px;margin-bottom:9px;padding-bottom:9px}
+.hom-pagehero--split .hom-avatars span{width:34px;height:34px}
+.hom-pagehero--split .hom-datepanel-wrap::before{inset:20px -12px -12px 28px}
+.hom-pagehero--split .hom-finenote{color:#cdb9e8}
+
+.hom-section{padding:clamp(48px,6vw,80px) 0}
+.hom-section--tint{background:linear-gradient(180deg,#fff,var(--purple-50) 40%,#fff)}
+
+.hom-sectionhead{margin:0 0 clamp(28px,3.6vw,46px)}
+.hom-sectionhead--center{text-align:center}
+.hom-sectionhead h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.045em;margin:0 0 14px}
+
+/* split: copy + photo */
+.hom-split{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(26px,4vw,62px);align-items:center}
+.hom-split--reverse .hom-split__copy{order:2}
+.hom-split--narrow{grid-template-columns:1.35fr .65fr;align-items:start}
+.hom-split__copy h2{font-size:clamp(26px,3.4vw,42px);margin:0 0 16px}
+.hom-split__copy p{color:var(--ink-soft)}
+
+/* intro prose */
+.hom-prose{max-width:76ch}
+.hom-prose--intro{font-size:clamp(17px,1.5vw,19.5px);color:var(--ink-soft)}
+.hom-prose h2{font-size:clamp(22px,2.4vw,30px);margin:2em 0 .55em;scroll-margin-top:100px}
+.hom-prose h2:first-child{margin-top:0}
+.hom-prose h3{font-size:18.5px;margin:1.6em 0 .4em}
+.hom-prose p,.hom-prose li{color:var(--ink-soft)}
+.hom-prose li{margin-bottom:.5em}
+.hom-prose__lead{font-size:19px;color:var(--ink)!important;font-weight:500}
+.hom-prose__after{margin-top:2em;padding-top:1.4em;border-top:1px solid var(--line)}
+
+/* card grids */
+.hom-cards{display:grid;gap:clamp(16px,2vw,24px)}
+.hom-cards--3{grid-template-columns:repeat(3,1fr)}
+.hom-cards--4{grid-template-columns:repeat(4,1fr)}
+.hom-tile{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:clamp(20px,2.4vw,28px);box-shadow:var(--shadow-sm)}
+.hom-tile h3{font-size:18px;margin:0 0 10px}
+.hom-tile p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.6}
+.hom-tile__ico{display:inline-block;font-size:24px;margin-bottom:10px}
+.hom-tile__num{display:inline-block;font:800 13px/1 var(--font-head);color:var(--purple-500);
+  letter-spacing:.1em;margin-bottom:10px}
+.hom-tile__tag{font:800 10.5px/1 var(--font-head);letter-spacing:.13em;color:var(--purple-500);
+  text-transform:uppercase;margin:0 0 10px}
+.hom-tile--dark{background:#1b1327;border-color:#1b1327;color:var(--white)}
+.hom-tile--dark p{color:#e8dff5}
+
+/* definition lists and bullets */
+.hom-deflist{margin:0 0 1.4em;display:grid;gap:16px}
+.hom-deflist--cols{grid-template-columns:1fr 1fr}
+.hom-deflist dt{font:800 15.5px/1.3 var(--font-head);margin-bottom:4px}
+.hom-deflist dd{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.6}
+
+.hom-bullets{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:12px}
+.hom-bullets li{position:relative;padding-left:26px;color:var(--ink-soft);font-size:15.2px;line-height:1.6}
+.hom-bullets li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;
+  border-radius:50%;background:var(--purple-300)}
+
+.hom-numlist{list-style:none;counter-reset:n;padding:0;margin:0 0 1.6em;display:grid;gap:14px}
+.hom-numlist li{counter-increment:n;position:relative;padding-left:46px;color:var(--ink-soft);line-height:1.6}
+.hom-numlist li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:0;
+  width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  background:var(--purple-100);color:var(--purple-700);font:800 12.5px/1 var(--font-head)}
+.hom-numlist small{display:block;color:var(--muted);font-size:13.5px}
+
+/* numbered flow (web app page) */
+.hom-flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:clamp(14px,1.8vw,22px)}
+.hom-flow li{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:24px 20px;box-shadow:var(--shadow-sm)}
+.hom-flow b{display:inline-block;font:800 12px/1 var(--font-head);letter-spacing:.12em;
+  color:var(--purple-500);margin-bottom:12px}
+.hom-flow h3{font-size:16.5px;margin:0 0 8px}
+.hom-flow p{margin:0;font-size:14.3px;line-height:1.58;color:var(--ink-soft)}
+
+/* ledger (rewards) */
+.hom-ledger{list-style:none;padding:0;margin:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:clamp(14px,1.8vw,20px)}
+.hom-ledger li{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:24px 22px;box-shadow:var(--shadow-sm)}
+.hom-ledger h3{font-size:16.5px;margin:0 0 8px}
+.hom-ledger p{margin:0;font-size:14.5px;line-height:1.58;color:var(--ink-soft)}
+.hom-ledger__amt{display:inline-block;font:800 26px/1 var(--font-head);letter-spacing:-.04em;
+  color:var(--purple-600);margin-bottom:12px}
+.hom-ledger__amt--minus{color:#b4456b;font-size:21px}
+.hom-ledger__amt--plus{color:#17865c;font-size:21px}
+
+/* AI style chips */
+.hom-styles{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;
+  padding:0;margin:0 0 clamp(26px,3vw,38px)}
+.hom-styles li{background:var(--purple-50);border:1px solid var(--purple-100);border-radius:999px;
+  padding:9px 16px;font:600 13.5px/1 var(--font-body);color:var(--purple-700)}
+
+/* highlighted note box */
+.hom-note{background:var(--purple-50);border:1px solid var(--purple-100);border-radius:var(--r-md);
+  padding:clamp(22px,2.6vw,30px)}
+.hom-note--wide{margin-top:clamp(22px,2.6vw,32px)}
+.hom-note p:last-child{margin-bottom:0}
+.hom-note__label{font:800 11.5px/1 var(--font-head);letter-spacing:.14em;color:var(--purple-600);
+  text-transform:uppercase;margin:0 0 14px}
+.hom-note .hom-bullets:last-child,.hom-note .hom-deflist:last-child{margin-bottom:0}
+
+/* step jump nav */
+.hom-jump{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:40}
+.hom-jump .hom-wrap{display:flex;gap:clamp(8px,1.4vw,18px);overflow-x:auto;padding-block:12px;
+  scrollbar-width:thin}
+.hom-jump a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font:600 13.5px/1 var(--font-body);color:var(--ink-soft);padding:9px 15px;border-radius:999px;
+  background:var(--purple-50)}
+.hom-jump a:hover{background:var(--purple-100);text-decoration:none;color:var(--purple-700)}
+.hom-jump b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:var(--purple-600);color:#fff;font:800 11px/1 var(--font-head)}
+
+/* date panel (web app page) */
+.hom-datepanel{background:rgba(23,16,36,.86);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--r-lg);padding:clamp(22px,2.6vw,30px);box-shadow:var(--shadow-lg)}
+.hom-datepanel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hom-datepanel__head strong{display:block;font:800 20px/1.2 var(--font-head);margin-top:10px}
+.hom-datepanel__place{font-size:14px;color:#d8cbe8;margin:14px 0 18px}
+.hom-star{color:var(--gold-400);white-space:nowrap}
+.hom-datepanel__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px;
+  padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hom-datepanel__grid dt{font:800 10.5px/1 var(--font-head);letter-spacing:.12em;color:#b9a6d2;
+  text-transform:uppercase;margin-bottom:7px}
+.hom-datepanel__grid dd{margin:0;font:700 16px/1 var(--font-head)}
+.hom-mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.03em}
+.hom-mono--dim{color:#8e7ba8}
+.hom-datepanel__note{margin:0;font-size:12.5px;color:#c6b7d8}
+.hom-avatars{display:flex}
+.hom-avatars span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--purple-600);color:#fff;font:800 14px/1 var(--font-head);border:2px solid #171024}
+.hom-avatars span+span{margin-left:-12px;background:var(--gold-500);color:#3a2305}
+
+/* ---------- FAQ ---------- */
+.hom-faq{display:grid;gap:12px}
+.hom-faq__item{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.hom-faq__item[open]{border-color:var(--purple-300)}
+.hom-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;
+  padding:20px 22px;font:700 16.5px/1.4 var(--font-head);list-style:none}
+.hom-faq summary::-webkit-details-marker{display:none}
+.hom-faq summary:hover{color:var(--purple-700)}
+.hom-faq summary i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;
+  background:var(--purple-50);transition:transform .22s ease,background .22s ease}
+.hom-faq summary i::before,.hom-faq summary i::after{content:"";position:absolute;inset:50% 6px auto;
+  height:2px;background:var(--purple-600);border-radius:2px;transform:translateY(-50%)}
+.hom-faq summary i::after{transform:translateY(-50%) rotate(90deg);transition:opacity .22s ease}
+.hom-faq__item[open] summary i{background:var(--purple-600);transform:rotate(180deg)}
+.hom-faq__item[open] summary i::before,.hom-faq__item[open] summary i::after{background:#fff}
+.hom-faq__item[open] summary i::after{opacity:0}
+.hom-faq__body{padding:0 22px 22px;color:var(--ink-soft);font-size:15.3px;line-height:1.68}
+.hom-faq__body p:last-child{margin-bottom:0}
+
+/* ---------- legal pages ---------- */
+.hom-legal{display:grid;grid-template-columns:270px 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.hom-legal__toc{position:sticky;top:100px;background:var(--purple-50);border:1px solid var(--purple-100);
+  border-radius:var(--r-md);padding:24px}
+.hom-legal__updated{font-size:13px;color:var(--muted);margin:0 0 16px}
+.hom-legal__toc ol{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.hom-legal__toc a{font-size:14px;color:var(--ink-soft)}
+.hom-legal__toc a:hover{color:var(--purple-600)}
+
+.hom-tablewrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:var(--r-sm)}
+.hom-tablewrap table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+.hom-tablewrap th,.hom-tablewrap td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);
+  vertical-align:top;color:var(--ink-soft)}
+.hom-tablewrap th{background:var(--purple-50);color:var(--ink);font:800 13px/1.3 var(--font-head)}
+.hom-tablewrap tr:last-child td{border-bottom:0}
+
+/* ---------- footer ---------- */
+.hom-footer{background:#1b0e2d;color:#d9ccE6;padding:clamp(44px,5vw,64px) 0 26px}
+.hom-footer__top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  position:relative}
+.hom-footer__brand p{margin:12px 0 0;font-size:14.5px;color:#b7a6c8}
+.hom-footer__nav{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:6px}
+.hom-footer__nav a{color:#e3d8ee;font-size:14.5px}
+.hom-footer__nav a:hover{color:#fff}
+.hom-totop{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;
+  display:grid;place-items:center;color:#fff;flex:none}
+.hom-totop:hover{background:rgba(255,255,255,.1);text-decoration:none}
+.hom-footer__bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#a897ba}
+.hom-footer__bottom p{margin:0}
+.hom-footer__legal a{color:#cdbede}
+.hom-footer__legal span{margin:0 8px}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:1080px){
+  .hom-cards--4{grid-template-columns:repeat(2,1fr)}
+  .hom-flow{grid-template-columns:repeat(2,1fr)}
+  .hom-story-grid{grid-template-columns:1fr;gap:18px}
+  .hom-legal{grid-template-columns:1fr}
+  .hom-legal__toc{position:static}
+}
+
+@media (max-width:1024px){
+  .hom-burger{display:flex}
+  .hom-nav{display:none;position:absolute;left:0;right:0;top:76px;flex-direction:column;
+    align-items:stretch;gap:4px;background:var(--white);padding:16px 4% 24px;
+    box-shadow:var(--shadow-md);border-bottom:1px solid var(--line)}
+  .hom-nav.is-open{display:flex}
+  .hom-nav ul{flex-direction:column;align-items:stretch;gap:0}
+  .hom-nav a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  .hom-nav__cta{margin-top:14px;align-self:flex-start;border-bottom:0}
+
+  .hom-jump{top:0}
+
+  .hom-hero__grid,.hom-pagehero--split .hom-pagehero__grid{grid-template-columns:1fr}
+  .hom-hero{padding-bottom:clamp(120px,22vw,190px)}
+  .hom-hero__media{margin-top:34px}
+  .hom-datecard{position:static;width:100%;margin-top:20px}
+
+  .hom-split,.hom-split--narrow{grid-template-columns:1fr;gap:28px}
+  .hom-split--reverse .hom-split__copy{order:0}
+  .hom-photo--blob-a,.hom-photo--blob-b{aspect-ratio:3/2}
+
+  .hom-steps{grid-template-columns:1fr}
+  .hom-steps__intro{border-right:0;border-bottom:1px solid var(--purple-300);
+    padding:0 0 22px;margin-bottom:4px}
+
+  .hom-vip{margin-top:10px}
+  .hom-vip__meter{border-left:0;padding-left:0;border-top:1px solid #eccf9d;padding-top:16px;
+    width:100%;flex-basis:100%}
+}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .hom-cards--3,.hom-cards--4,.hom-flow,.hom-deflist--cols{grid-template-columns:1fr}
+  .hom-story{grid-template-columns:1fr;padding-bottom:0;gap:18px}
+  .hom-card{position:static;width:100%;margin-top:4px}
+  .hom-photo--blob-a,.hom-photo--blob-b,.hom-photo--blob-hero{aspect-ratio:4/3}
+  .hom-steps__list{flex-direction:column;align-items:stretch}
+  .hom-steps__list>li.hom-steps__arrow{display:none}
+  .hom-steps__list>li{text-align:left;display:grid;grid-template-columns:auto 1fr;gap:14px;
+    align-items:center}
+  .hom-steptile{flex-direction:row;gap:10px;padding:14px 16px}
+  .hom-steps__list p{margin:0}
+  .hom-ctaband__inner{flex-direction:column;align-items:flex-start}
+  .hom-footer__top{flex-direction:column}
+  .hom-totop{position:absolute;right:0;top:0}
+  .hom-faq summary{font-size:15.5px;padding:17px 18px}
+  .hom-faq__body{padding:0 18px 18px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* active step in the jump nav */
+.hom-jump a.is-current{background:var(--purple-600);color:#fff}
+.hom-jump a.is-current b{background:rgba(255,255,255,.25)}
+
+/* ==========================================================================
+   MOTION LAYER
+   Everything here is scoped to html.hom-anim, which the inline script in
+   includes/header.php only adds when JS is running AND the visitor has not
+   asked for reduced motion. With no JS, or with reduced motion, none of these
+   rules apply and every element renders in its normal, visible state.
+   ========================================================================== */
+
+:root{
+  --ease-out:cubic-bezier(.22,.68,.26,1);
+  --ease-soft:cubic-bezier(.33,1,.68,1);
+}
+
+/* ---------- scroll reveal ---------- */
+.hom-anim [data-reveal]{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--d,0ms);
+  will-change:opacity,transform;
+}
+.hom-anim [data-reveal="left"] { transform:translateX(-26px) }
+.hom-anim [data-reveal="right"]{ transform:translateX(26px) }
+.hom-anim [data-reveal="zoom"] { transform:scale(.94) }
+.hom-anim [data-reveal].is-in{
+  opacity:1;
+  transform:none;
+  will-change:auto;
+}
+
+/* ---------- hero: staggered word entrance ---------- */
+.hom-anim .hom-hero__copy h1 .hom-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(.5em) rotate(1.5deg);
+  animation:hom-word-in .75s var(--ease-out) forwards;
+  animation-delay:var(--d,0ms);
+}
+@keyframes hom-word-in{
+  to{opacity:1;transform:none}
+}
+
+/* the gold brush stroke paints itself in, left to right, after the words land */
+.hom-anim .hom-hero .hom-mark::after,
+.hom-anim .hom-pagehero .hom-mark::after{
+  transform:scaleX(0);
+  transform-origin:left center;
+  animation:hom-brush .6s var(--ease-soft) forwards;
+  animation-delay:var(--brush,900ms);
+}
+@keyframes hom-brush{
+  to{transform:scaleX(1)}
+}
+
+/* headline marks further down the page paint in when scrolled to */
+.hom-anim .hom-mark.hom-brush-wait::after{transform:scaleX(0);transform-origin:left center}
+.hom-anim .hom-mark.hom-brush-go::after{
+  animation:hom-brush .6s var(--ease-soft) .15s forwards;
+}
+
+/* hero supporting elements drift up behind the words */
+.hom-anim .hom-hero__lead,
+.hom-anim .hom-hero__actions,
+.hom-anim .hom-pills,
+.hom-anim .hom-hero__media{
+  opacity:0;
+  animation:hom-rise .8s var(--ease-out) forwards;
+  animation-delay:var(--d,0ms);
+}
+@keyframes hom-rise{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* the floating date card settles last, with its slight tilt */
+.hom-anim .hom-datecard{
+  opacity:0;
+  animation:hom-card-in .8s var(--ease-out) 1.05s forwards;
+}
+@keyframes hom-card-in{
+  from{opacity:0;transform:translateY(26px) rotate(calc(var(--tilt,0deg) - 4deg))}
+  to{opacity:1;transform:rotate(var(--tilt,0deg))}
+}
+
+/* ---------- pills pop in one after another ---------- */
+.hom-anim .hom-pills li{
+  opacity:0;
+  animation:hom-pop .5s var(--ease-out) forwards;
+  animation-delay:var(--d,0ms);
+}
+@keyframes hom-pop{
+  from{opacity:0;transform:translateY(10px) scale(.92)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- heart line draws itself ---------- */
+.hom-anim .hom-heartline__draw{
+  stroke-dasharray:var(--len,3000);
+  stroke-dashoffset:var(--len,3000);
+}
+.hom-anim .hom-heartline.is-in .hom-heartline__draw{
+  animation:hom-draw 2.8s var(--ease-soft) forwards;
+}
+@keyframes hom-draw{
+  to{stroke-dashoffset:0}
+}
+
+/* the stroke reaches the heart loop near the end of the draw, so the glow is
+   timed to land there - it reads as the line tying the knot */
+.hom-anim .hom-heartline.is-in .hom-heartline__pulse{
+  animation:hom-heartglow 1.5s var(--ease-soft) 2.15s 1 both;
+}
+@keyframes hom-heartglow{
+  0%{opacity:0;stroke-width:7}
+  35%{opacity:.5;stroke-width:11}
+  100%{opacity:0;stroke-width:16}
+}
+
+/* ---------- VIP banner ---------- */
+.hom-anim .hom-vip__bar span{
+  width:0 !important;
+  transition:width 1.4s var(--ease-soft) .2s;
+}
+.hom-anim .hom-vip.is-in .hom-vip__bar span{
+  width:var(--fill,82%) !important;
+}
+.hom-anim .hom-vip__badge{
+  animation:hom-vip-pulse 3.2s ease-in-out 2s infinite;
+}
+@keyframes hom-vip-pulse{
+  0%,88%,100%{transform:none}
+  92%{transform:scale(1.07) rotate(-2deg)}
+  96%{transform:scale(1.03) rotate(1deg)}
+}
+
+/* ---------- step tiles ---------- */
+.hom-anim .hom-steps__list>li{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.hom-anim .hom-steps.is-in .hom-steps__list>li{opacity:1;transform:none}
+.hom-anim .hom-steptile{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.hom-anim .hom-steptile:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+
+/* ---------- cards lift on hover ---------- */
+.hom-anim .hom-tile,
+.hom-anim .hom-flow li,
+.hom-anim .hom-ledger li{
+  transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),border-color .25s var(--ease-out);
+}
+.hom-anim .hom-tile:hover,
+.hom-anim .hom-flow li:hover,
+.hom-anim .hom-ledger li:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--purple-300);
+}
+
+/* ---------- photos: gentle zoom-out as they reveal ---------- */
+.hom-anim .hom-photo img{
+  transform:scale(1.06);
+  transition:transform 1.2s var(--ease-soft);
+}
+.hom-anim .hom-photo.is-in img{transform:scale(1)}
+
+/* ---------- the dark overlay cards slide up over the photos ---------- */
+.hom-anim .hom-story .hom-card{
+  opacity:0;
+  transform:translateY(24px) rotate(var(--tilt,0deg));
+  transition:opacity .7s var(--ease-out) .25s,transform .7s var(--ease-out) .25s;
+}
+.hom-anim .hom-story.is-in .hom-card{opacity:1;transform:rotate(var(--tilt,0deg))}
+
+/* hearts in the reward card count themselves up one at a time */
+.hom-anim .hom-hearts>div{
+  opacity:0;
+  transition:opacity .45s var(--ease-out);
+  transition-delay:var(--d,0ms);
+}
+.hom-anim .hom-story.is-in .hom-hearts>div,
+.hom-anim .hom-card--static.is-in .hom-hearts>div{opacity:1}
+
+/* ---------- FAQ answer slides open ---------- */
+.hom-anim .hom-faq__body{animation:hom-faq-open .35s var(--ease-out)}
+@keyframes hom-faq-open{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- nav underline on hover ---------- */
+.hom-anim .hom-nav ul a{position:relative}
+.hom-anim .hom-nav ul a::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;
+  background:var(--purple-500);transform:scaleX(0);transform-origin:right center;
+  transition:transform .28s var(--ease-out);
+}
+.hom-anim .hom-nav ul a:hover::after,
+.hom-anim .hom-nav ul a[aria-current=page]::after{transform:scaleX(1);transform-origin:left center}
+
+/* ---------- mobile menu slides down ---------- */
+@media (max-width:1024px){
+  .hom-anim .hom-nav.is-open{animation:hom-menu-in .28s var(--ease-out)}
+  @keyframes hom-menu-in{
+    from{opacity:0;transform:translateY(-10px)}
+    to{opacity:1;transform:none}
+  }
+}
+
+/* ---------- belt and braces: if anything above is mid-flight when the
+     visitor switches on reduced motion, snap everything to its end state ---- */
+@media (prefers-reduced-motion:reduce){
+  .hom-anim [data-reveal],
+  .hom-anim .hom-hero__copy h1 .hom-word,
+  .hom-anim .hom-hero__lead,
+  .hom-anim .hom-hero__actions,
+  .hom-anim .hom-pills,
+  .hom-anim .hom-pills li,
+  .hom-anim .hom-hero__media,
+  .hom-anim .hom-datecard,
+  .hom-anim .hom-steps__list>li,
+  .hom-anim .hom-story .hom-card,
+  .hom-anim .hom-hearts>div{
+    opacity:1 !important;
+    transform:rotate(var(--tilt,0deg)) !important;
+    animation:none !important;
+  }
+  .hom-anim .hom-photo img{transform:none !important}
+  .hom-anim .hom-heartline__draw{stroke-dashoffset:0 !important;animation:none !important}
+  .hom-anim .hom-heartline__pulse{animation:none !important;opacity:0 !important}
+  .hom-anim .hom-mark::after{transform:scaleX(1) !important;animation:none !important}
+  .hom-anim .hom-vip__bar span{width:var(--fill,82%) !important;transition:none !important}
+  .hom-anim .hom-vip__badge{animation:none !important}
+}
+
+/* ==========================================================================
+   DESIGN UPDATE - 4 Dec 2026 round of client notes
+   Kept as one block at the end so it overrides the base rules above, and so
+   the diff against the approved build stays readable.
+   ========================================================================== */
+
+/* ---------- 1. header: the Join now pill needs white text ----------
+   .hom-nav a (0,1,1) was out-specifying .hom-btn--purple (0,1,0), so the
+   pill rendered with the dark nav link colour. */
+.hom-nav a.hom-nav__cta,
+.hom-nav a.hom-nav__cta:hover{color:var(--white)}
+
+/* ---------- 2. hero photo: no purple fade over it, and 25% larger ----------
+   The 4 Dec note asked for a fade; the 5 Dec note asks for it gone, so the
+   masks are removed and the leaf shape and shadow come back. The photo then
+   grows 25% to the left, into the grid gap - the copy column ends well before
+   it, so nothing is covered. */
+.hom-hero .hom-photo--blob-hero{
+  width:125%;
+  margin-left:-25%;
+  background:none;
+  box-shadow:var(--shadow-lg);
+  border-radius:38px clamp(60px,9vw,150px) 38px clamp(60px,9vw,150px);
+  overflow:hidden;
+}
+.hom-hero .hom-photo--blob-hero img{border-radius:inherit}
+
+/* the design's purples, warmer on the left and lighter towards the photo */
+.hom-hero__bg{
+  background:
+    radial-gradient(820px 560px at 4% 6%,rgba(167,110,250,.50),transparent 60%),
+    radial-gradient(900px 680px at 74% 108%,rgba(196,132,252,.30),transparent 62%),
+    linear-gradient(103deg,#43127e 0%,#5a19a6 46%,#6d28d9 100%);
+}
+
+/* 3. the dark Coffee date card sits tilted over the photo, as in the design */
+.hom-datecard{--tilt:-4deg;transform:rotate(var(--tilt));right:-2%;bottom:-4%}
+
+/* ---------- 4. waves behind the gold VIP strip ---------- */
+/* no overflow:hidden here - .hom-vip is pulled up by -54px and would be clipped */
+.hom-vip-wrap .hom-wave{top:-4px;bottom:auto;z-index:0;opacity:.95}
+.hom-vip-wrap .hom-wave svg{height:clamp(74px,9vw,142px)}
+.hom-vip-wrap .hom-wrap{position:relative;z-index:1}
+
+/* ---------- 5. the story cards are tilted too ---------- */
+.hom-card--chat{--tilt:-2.6deg}
+.hom-card--hearts{--tilt:2.6deg}
+.hom-card--chat,.hom-card--hearts{transform:rotate(var(--tilt))}
+.hom-card--static{--tilt:0deg;transform:none}
+
+/* 6. heart line - laid out further down, with the story cards */
+
+/* ---------- 7. page heroes: brush strokes and a photo per page ---------- */
+.hom-brushes{position:absolute;inset:0;pointer-events:none;z-index:0;line-height:0}
+.hom-brushes svg{width:100%;height:100%;display:block}
+.hom-pagehero>.hom-wrap{position:relative;z-index:2}
+.hom-pagehero>.hom-wave{z-index:2}
+
+.hom-heromedia{position:absolute;top:0;right:0;bottom:0;width:min(56%,760px);z-index:1;
+  pointer-events:none}
+/* The old mask only feathered the left and the bottom, so the photo met the
+   top of the hero on a hard horizontal cut - the line the client could see.
+   It now dissolves on the top and bottom as well, and the rounded corner is
+   gone because a fading edge cannot also be a drawn one. Only the right edge
+   stays solid, and that runs off the side of the window. */
+.hom-heromedia img{width:100%;height:100%;object-fit:cover;display:block;
+  border-radius:0;
+  -webkit-mask-image:
+    linear-gradient(to right,
+      transparent 0%,rgba(0,0,0,.06) 11%,rgba(0,0,0,.4) 29%,rgba(0,0,0,.83) 50%,#000 67%),
+    linear-gradient(to bottom,
+      transparent 0%,rgba(0,0,0,.42) 13%,#000 30%,#000 64%,rgba(0,0,0,.4) 87%,transparent 100%);
+  mask-image:
+    linear-gradient(to right,
+      transparent 0%,rgba(0,0,0,.06) 11%,rgba(0,0,0,.4) 29%,rgba(0,0,0,.83) 50%,#000 67%),
+    linear-gradient(to bottom,
+      transparent 0%,rgba(0,0,0,.42) 13%,#000 30%,#000 64%,rgba(0,0,0,.4) 87%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  opacity:.9;
+}
+/* on a text-only hero the copy must stay readable over the photo */
+/* one width for every hero, split or not, so the photo covers the same half
+   of the page throughout - the web app hero was 25px narrower than the rest */
+.hom-pagehero--photo .hom-heromedia{width:min(60%,840px)}
+.hom-pagehero--photo:not(.hom-pagehero--split) .hom-pagehero__title,
+.hom-pagehero--photo:not(.hom-pagehero--split) .hom-pagehero__lead{max-width:min(50ch,43%)}
+
+/* the split (web app) hero already has a right-hand column, so the photo sits
+   behind it and is pulled back a little */
+.hom-pagehero--split .hom-heromedia img{opacity:.8}
+
+/* gold panel behind the date card, as in the design */
+.hom-datepanel-wrap{position:relative}
+.hom-datepanel-wrap::before{content:"";position:absolute;inset:26px -14px -14px 34px;
+  background:linear-gradient(140deg,var(--gold-400),var(--gold-500));
+  border-radius:var(--r-lg);transform:rotate(1.6deg);z-index:0}
+.hom-datepanel-wrap>.hom-datepanel{position:relative;z-index:1;background:#171024;backdrop-filter:none}
+
+/* ---------- 8. soft glow behind the footer logo ---------- */
+.hom-footer__brand{position:relative}
+.hom-footer__brand::before{content:"";position:absolute;left:-70px;top:-74px;width:330px;height:220px;
+  background:radial-gradient(52% 52% at 38% 46%,rgba(149,86,255,.85),rgba(124,58,237,.34) 46%,rgba(109,40,217,0) 72%);
+  filter:blur(10px);pointer-events:none;z-index:0}
+.hom-footer__brand>*{position:relative;z-index:1}
+
+@media (max-width:900px){
+  /* On a narrow screen the copy sits over the photo, so it stays well back -
+     but at .3 x .6 it had all but vanished. Lifted enough to read as a photo
+     while the mask still clears the left side, where the heading sits. */
+  .hom-heromedia{width:100%;opacity:.42}
+  .hom-heromedia img{opacity:.68}
+  .hom-pagehero--split .hom-heromedia{width:100%}
+  .hom-pagehero--split .hom-heromedia img{opacity:.55}
+  .hom-pagehero--photo:not(.hom-pagehero--split) .hom-pagehero__title,
+  .hom-pagehero--photo:not(.hom-pagehero--split) .hom-pagehero__lead{max-width:none}
+  .hom-datecard{--tilt:0deg}
+  .hom-card--chat,.hom-card--hearts{--tilt:0deg}
+  .hom-datepanel-wrap::before{inset:10px -8px -10px 12px}
+}
+
+/* ==========================================================================
+   DESIGN UPDATE - 5 Dec 2026 client notes
+   ========================================================================== */
+
+/* About > "Unlock Premium Features": the left-hand photo drops 35% */
+.hom-split--smallphoto .hom-photo{max-width:65%;margin-inline:auto}
+
+/* header: the Join now pill gets 5% more of everything */
+.hom-nav a.hom-nav__cta{padding:12.6px 23.1px;font-size:14.7px}
+
+/* ---------- story cards rebuilt to the reference ----------
+   Same palette as before; what changes is the form. The white outline goes,
+   the corners soften, and each card sits on a solid slab offset down-left so
+   it reads as a thick object rather than a flat panel. */
+.hom-card{
+  border:0;
+  border-radius:26px;
+  padding:22px 24px;
+  font-size:14.5px;
+  background:#231a38;
+  box-shadow:
+    -5px 7px 0 0 #2e2447,
+    0 26px 50px rgba(26,10,54,.45);
+}
+.hom-card--static{box-shadow:-4px 5px 0 0 #2e2447,0 18px 36px rgba(26,10,54,.4)}
+
+/* the hearts card carries the gold edge and glow from the reference */
+.hom-card--hearts{
+  border:1.5px solid rgba(251,191,36,.95);
+  box-shadow:
+    -5px 7px 0 0 #2e2447,
+    0 0 0 5px rgba(251,191,36,.10),
+    0 0 36px rgba(251,191,36,.30),
+    0 26px 50px rgba(26,10,54,.45);
+}
+
+.hom-card__label{font-size:13.5px;margin:0 0 12px}
+.hom-card--hearts .hom-card__label{text-align:center;margin-bottom:16px}
+.hom-card__bubble{background:#352a52;border-radius:16px;padding:13px 16px;margin:0 0 14px}
+.hom-card__ai{background:#352a52;border-radius:16px;padding:12px 15px;margin:0 0 10px;gap:11px}
+.hom-card__ai b{background:#6d4ee0;border-radius:9px;font-size:11px;padding:6px 8px}
+
+/* gold hearts, white numbers */
+.hom-hearts strong{color:var(--white);display:flex;align-items:center;justify-content:center;gap:9px}
+.hom-hearts strong i{font-style:normal;color:var(--gold-400);font-size:.92em;line-height:1}
+.hom-hearts small{color:#c9bada}
+
+/* ---------- the line runs behind the cards ----------
+   Pulled up so it crosses the lower third of the story cards, and dropped
+   below them in the stacking order, as the reference draws it. */
+.hom-story-wrap>.hom-wrap{position:relative;z-index:1}
+/* The band is 176/1901 of its width tall (9.26vw) and the artwork sits lowest
+   at its left end, about 92% down. Pulling up by 8.5vw + 10px therefore lands
+   that low point just inside the bottom of the cards, so the line emerges from
+   behind them - and because the pull is almost exactly the band height, the
+   section below keeps its spacing. */
+.hom-story-wrap>.hom-heartline{position:relative;z-index:0;margin-top:calc(-8.5vw - 10px)}
+/* One continuous path, so it is scaled uniformly rather than stretched: the
+   svg spans the full width and takes its height from the viewBox ratio, which
+   keeps the heart loop perfectly round at every screen size. overflow stays
+   visible so the drop shadow in the artwork is not clipped. */
+.hom-heartline{line-height:0;padding:6px 0 2px}
+.hom-heartline__svg{display:block;width:100%;height:auto;overflow:visible}
+
+@media (max-width:900px){
+  .hom-story-wrap>.hom-heartline{margin-top:0}
+  /* At phone widths the full 1901-unit artwork scales down to a hairline and
+     the heart all but disappears. Zooming in and clipping the long lead-in
+     keeps the heart at a readable size, which is the part that matters. */
+  .hom-heartline{overflow:hidden}
+  .hom-heartline__svg{width:220%;margin-left:-120%}
+  .hom-card{padding:18px 18px;border-radius:22px;box-shadow:-3px 4px 0 0 #2e2447,0 18px 34px rgba(26,10,54,.4)}
+  .hom-card--hearts{box-shadow:-3px 4px 0 0 #2e2447,0 0 26px rgba(251,191,36,.26),0 18px 34px rgba(26,10,54,.4)}
+}
+
+/* ---------- hero photo on a stacked hero ----------
+   On desktop the photo is 125% wide and pulled 25% left so it bleeds off the
+   side of its column. Below 1024px the hero stacks and there is no second
+   column to balance that, so it simply hung off the left edge - 71px of it cut
+   off at 375px, with a gap left over on the right. It squares up with the copy
+   instead, which both moves it right and lets the whole frame fit. */
+@media (max-width:1024px){
+  .hom-hero .hom-photo--blob-hero{width:100%;margin-left:0}
+}

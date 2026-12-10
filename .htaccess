@@ -1,0 +1,47 @@
+# HeartOnMe - static HTML site: redirects for old URLs, caching, security headers
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Old PHP URLs -> .html (301): /about.php -> /about.html, /index.php -> /
+  RewriteRule ^index\.php$ / [R=301,L]
+  RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L]
+  RewriteRule ^(web-app|how-it-works|about|contact|help|age-policy|privacy)\.php$ /$1.html [R=301,L]
+
+  # Old extensionless URLs -> .html (301): /about -> /about.html
+  RewriteRule ^(web-app|how-it-works|about|contact|help|age-policy|privacy)/?$ /$1.html [R=301,L]
+
+  # /index.html and /index -> /
+  RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+
+  # Old privacy-policy slug
+  RewriteRule ^privacy-policy/?$ /privacy.html [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css              "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/jpeg            "access plus 1 month"
+  ExpiresByType image/png             "access plus 1 month"
+  ExpiresByType image/webp            "access plus 1 month"
+  ExpiresByType image/svg+xml         "access plus 1 month"
+  ExpiresByType text/html             "access plus 0 seconds"
+</IfModule>

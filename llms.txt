@@ -1,0 +1,36 @@
+# HeartOnMe
+
+> A dating app for adults who actually want to meet in person. You send a heart
+> to say hello, AI helps you talk, then you agree a place and a time, meet, and
+> close the date by swapping codes — which is how you get your hearts back.
+
+HeartOnMe is built around meeting face to face rather than endless chatting.
+Hearts are the currency: sending one costs a heart, and confirming that you met
+returns it, plus every heart your match spent on you. The web app runs in the
+browser on a phone or a computer; there is also an Android app. Members must be
+18 or over.
+
+Key ideas, in the site's own words:
+
+- **Hearts** — send one to say hello. You get it back when the date is confirmed.
+- **AI chat help** — suggested replies and 15-second voice answers, so the first
+  message is not the hard part.
+- **HoM code** — an 8-digit code each person holds. Swapping codes at the table
+  is what closes a date.
+- **VIP** — a paid tier; a closed date also earns a week of it.
+
+## Pages
+
+- [Home](https://heartonme.com/): the short version of how HeartOnMe works, from first heart to first date.
+- [Web App](https://heartonme.com/web-app.html): plan real dates from the browser — rate, match, agree a place and time, confirm with a code.
+- [How it works](https://heartonme.com/how-it-works.html): every step in detail — discover, match, AI chat, plan, gift credits, meet, rewards.
+- [About](https://heartonme.com/about.html): what the product is for and who it is built for.
+- [Help](https://heartonme.com/help.html): FAQs on credits, voice prompts, matching, safety, AI chat help and VIP.
+- [Contact](https://heartonme.com/contact.html): how to reach the team — everything routes through the Safety Center in the web app.
+- [Age Policy](https://heartonme.com/age-policy.html): HeartOnMe is for adults aged 18 and over, exclusively.
+- [Privacy Policy](https://heartonme.com/privacy.html): what personal data is collected, why, who it is shared with, and what rights members have.
+
+## Optional
+
+- [Open the web app](https://heartonme.com/app/): the product itself, behind sign-in.
+- [Sitemap](https://heartonme.com/sitemap.xml): machine-readable list of every page.
