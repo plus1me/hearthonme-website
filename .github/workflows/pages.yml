@@ -51,7 +51,7 @@
     },
     {
      "name": "Assemble site",
-     "run": "mkdir -p _site && cp *.html CNAME _site/ && cp -r css images _site/ && if [ -d webapp/dist ]; then cp -r webapp/dist _site/app; elif [ -d app ]; then cp -r app _site/app; fi"
+     "run": "mkdir -p _site && cp *.html *.txt style.css sitemap.xml CNAME _site/ && cp -r css images assets _site/ && if [ -d webapp/dist ]; then cp -r webapp/dist _site/app; elif [ -d app ]; then cp -r app _site/app; fi"
     },
     {
      "uses": "actions/upload-pages-artifact@v3",

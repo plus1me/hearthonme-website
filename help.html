@@ -1,249 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Help | HeartOnMe</title>
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="images/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="images/app-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/webflow-style.css" />
-  <style>
-    :root{--pink:#7468c8;--pink-light:#9a90d8;--bg:#f6f6fb;--text-dark:#17191e;--text-mid:#6e727b;--grad:#7468c8;}
-    /* Navbar */
-    .navbar.w-nav{background:#fff!important;box-shadow:0 2px 16px rgba(116,104,200,.07)!important;border-bottom:1px solid rgba(116,104,200,.09)!important;font-family:'Inter',sans-serif!important;}
-    /* Brand */
-    .brand{text-decoration:none!important;display:flex!important;align-items:center!important;}
-    .brand-text{font-size:1.35rem!important;font-weight:800!important;background:var(--grad)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;letter-spacing:-.5px!important;}
-    /* Nav links */
-    .w-nav-link{font-family:'Inter',sans-serif!important;font-weight:500!important;font-size:.88rem!important;color:var(--text-mid)!important;padding:7px 13px!important;border-radius:8px!important;transition:color .2s,background .2s!important;}
-    .w-nav-link:hover,.w-nav-link.w--current,.w-nav-link.active{color:var(--pink)!important;background:rgba(116,104,200,.06)!important;}
-    /* Coming Soon button */
-    .button.w-button{background:var(--grad)!important;color:#fff!important;border-radius:50px!important;font-weight:700!important;font-size:.88rem!important;padding:9px 20px!important;box-shadow:0 3px 14px rgba(116,104,200,.35)!important;border:none!important;}
-
-
-    /* Brand in top-left corner */
-    .navbar .container.w-container{display:flex!important;align-items:center!important;gap:24px;padding-left:5%!important;padding-right:5%!important;max-width:none!important;}
-    .navbar .container.w-container::before,.navbar .container.w-container::after{display:none!important;}
-    .navbar .brand{float:none!important;flex-shrink:0;padding:0!important;}
-    .navbar .w-nav-menu{flex:1;float:none!important;}
-    .navbar .w-nav-button{margin-left:auto;float:none!important;}
-    /* Mobile menu (replaces Webflow JS) */
-    .navbar.w-nav{position:relative;z-index:100;}
-    .w-nav-button{cursor:pointer;user-select:none;}
-    @media screen and (max-width:991px){
-      .navbar.nav-open .w-nav-menu{display:flex!important;flex-direction:column;align-items:stretch;gap:4px;
-        position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 5% 18px;
-        box-shadow:0 12px 24px rgba(20,22,28,.08);}
-      .navbar.nav-open .w-nav-menu .w-nav-link{display:block;}
-      .navbar.nav-open .w-nav-menu .button{align-self:center;margin-top:6px;}
-      .navbar.nav-open .w-nav-button{background:rgba(116,104,200,.08);border-radius:8px;}
-    }
-  </style>
-  <script>document.documentElement.className+=' w-mod-js'+(('ontouchstart' in window)?' w-mod-touch':'');</script>
-<style>
-  :root {
-    --pink:      #7468c8;
-    --pink-light:#9a90d8;
-    --bg:        #f6f6fb;
-    --text-dark: #17191e;
-    --text-mid:  #6e727b;
-    --text-light:#9a9ea6;
-    --grad:      #7468c8;
-    --r:         14px;
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Inter',sans-serif!important;background:var(--bg)!important;color:var(--text-dark)!important;}
-
-  .faq-page{
-    padding:120px 5% 60px!important;
-    max-width:760px!important;margin:0 auto!important;width:100%!important;
-    display:flex!important;flex-direction:column!important;gap:16px!important;
-  }
-
-  /* Title */
-  .faq-title{
-    text-align:center!important;
-    font-size:clamp(1.8rem,4vw,2.6rem)!important;
-    font-weight:800!important;letter-spacing:-1px!important;
-    margin-bottom:8px!important;color:var(--text-dark)!important;
-  }
-  .faq-title span{
-    background:var(--grad)!important;
-    -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;
-  }
-
-  /* FAQ items */
-  .faq-item{
-    background:#fff!important;
-    border-radius:var(--r)!important;
-    overflow:hidden!important;
-    box-shadow:0 2px 12px rgba(0,0,0,.06)!important;
-    border:1.5px solid rgba(0,0,0,.08)!important;
-    transition:border-color .3s!important;
-  }
-  .faq-item:hover{border-color:rgba(116,104,200,.3)!important;}
-  .faq-item.open{border-color:var(--pink)!important;box-shadow:0 4px 20px rgba(116,104,200,.15)!important;}
-  .faq-q{
-    display:flex!important;align-items:center!important;justify-content:space-between!important;
-    padding:18px 22px!important;cursor:pointer!important;gap:16px!important;user-select:none!important;
-  }
-  .faq-q h3{
-    font-size:.95rem!important;font-weight:700!important;color:var(--text-dark)!important;flex:1!important;
-    margin:0!important;padding:0!important;
-  }
-  .faq-toggle{
-    width:32px!important;height:32px!important;border-radius:50%!important;flex-shrink:0!important;
-    background:var(--grad)!important;color:#fff!important;
-    display:flex!important;align-items:center!important;justify-content:center!important;
-    font-size:1.1rem!important;font-weight:700!important;line-height:1!important;
-    transition:transform .3s!important;
-  }
-  .faq-item.open .faq-toggle{transform:rotate(45deg)!important;}
-  .faq-a{
-    max-height:0!important;overflow:hidden!important;
-    transition:max-height .3s ease,padding .3s!important;
-    font-size:.9rem!important;color:var(--text-mid)!important;line-height:1.7!important;
-    padding:0 22px!important;background:#fff!important;
-  }
-  .faq-item.open .faq-a{max-height:200px!important;padding:0 22px 18px!important;}
-
-  /* Footer */
-  .page-footer{
-    text-align:center!important;font-size:.78rem!important;color:var(--text-light)!important;
-    padding:16px 5%!important;border-top:1px solid rgba(116,104,200,.07)!important;
-    background:var(--bg)!important;margin-top:16px!important;
-  }
-  .page-footer .pf-link{color:inherit!important;text-decoration:none!important;font-weight:600;}
-  .page-footer .pf-link:hover{color:#ef5f6f!important;}
-</style>
-</head>
-<body class="body">
-<div data-collapse="medium"
-  role="banner" class="navbar w-nav">
-  <div class="container w-container">
-    <a href="index.html" class="brand w-nav-brand" aria-label="HeartOnMe home"><span class="brand-text">HeartOnMe</span></a>
-    <nav role="navigation" class="nav-menu w-nav-menu">
-			<a href="index.html" class="nav-link w-nav-link">Home</a>
-			<a href="web-app.html" class="nav-link-6 w-nav-link">Web App</a>
-			<a href="how-it-works.html" class="nav-link-7 w-nav-link">How it works</a>
-			<a href="about.html" class="nav-link-2 w-nav-link">About</a>
-      <a href="contact.html" class="nav-link-3 w-nav-link">Contact</a>
-			<a href="help.html" class="nav-link-4 w-nav-link active" aria-current="page">Help</a>
-			<a href="age-policy.html" class="nav-link-5 w-nav-link">Age Policy</a>
-			<a href="app/" class="button w-button">Open Web App</a>
-		</nav>
-    <div class="menu-button w-nav-button">
-      <div class="icon-2 w-icon-nav-menu"></div>
-    </div>
-  </div>
-</div>
-
-<div class="faq-page">
-    <h2 class="faq-title">Frequently Asked <span>Questions</span></h2>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>Is HeartOnMe free to use?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Yes, everything is free. Your new account starts with 3 date credits: creating a date uses 1 credit, and you can gift your match extra credits. When you meet and close the date with your HoM codes, you receive everything your match put into the date. Every closed date gives you 1 week of VIP, and every 2nd closed date a bonus credit. <a href="how-it-works.html#rewards">How rewards work</a></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>Why does every profile have a voice prompt?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Recording a voice prompt is part of signing up. You choose a question, such as "My perfect Sunday…", and answer it in up to 15 seconds. Hearing someone's voice shows their personality better than text and makes fake profiles harder. You can listen back before saving, and replace your answer any time in My profile → Voice prompt. Allow microphone access when the app asks.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>How does the matchmaking algorithm work?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Our algorithm considers your preferences, interests, and interactions to suggest matches who share your values.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>How does the app ensure privacy and safety?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Your ratings are private – your match sees them only after you match. Every profile has a phone-verified account and a voice prompt, profile photos must show a face, and you can block, unmatch or report anyone in the Safety Center. Dates take place in public cafés, bars or restaurants.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>Can I use the app internationally?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">You can sign up with a phone number from any EU country or Türkiye. The app is available in English, German and Turkish.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>How do I report inappropriate behavior?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">We take safety seriously — simply report any inappropriate behavior through the app, and our team will address it promptly.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>How can AI help me in the chat?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">In the chat, tap the golden <b>✨ AI reply</b> button: the AI reads your conversation and writes four replies that answer what your match just said, in your language. Above the replies you can choose a style – <b>Mixed</b> (one of each), <b>Playful</b>, <b>Warm</b>, <b>Flirty</b>, <b>Romantic</b>, <b>Short</b> or <b>Curious</b> – and tap <b>New AI suggestions</b> for four more in that style. New ones are added on top and the earlier ones stay, so you can choose from all of them; your style is remembered. Pick one of the Quick messages and the button changes to <b>✨ AI rewrite</b>: the AI rewrites that message in four styles, so it sounds more like you. AI suggestions are marked with a purple <b>AI</b> badge, and nothing is sent until you choose one. Basic members get 5 suggestion rounds a day, VIP members 20. <a href="how-it-works.html#ai-chat">See how it works</a></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>How do I see who liked me?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">When someone likes you before you've liked them, a card <b>"… people liked you"</b> appears at the top of <b>Matches</b>, and the Matches tab shows a red dot. Tap the card to see them <b>one at a time</b>; swipe or tap ‹ › to go to the next. <b>VIP members</b> see each person's photo, name, age and city: rate all 3 (Appearance, Personality, Lifestyle) like in Discover and tap <b>♥</b> for an instant match, or <b>✕</b> if they're not for you. Tap the photo for the full profile. <b>Basic members</b> see how many people liked them and the first 4 as blurred photos; if you like one of them in Discover, it's a match. Every date you close with HoM codes gives you 1 week of VIP. <a href="how-it-works.html#matches">See how it works</a></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>Which notifications will I get?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">All members get notifications for <b>new messages</b>, <b>new matches</b>, <b>a date created for you</b>, <b>a date cancelled by your match</b> and <b>"Someone liked you"</b> (at most once a day, never between 22:00 and 8:00). VIP members also see the person's name in the "liked you" notification and get one when a match unmatches them. You can turn each notification on or off in <b>Settings → Notifications</b>. On Android, allow notifications for HeartOnMe; in the web app, switch on "Notifications in this browser".</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <h3>Why should I give credits to my match?</h3>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Giving credits is a friendly signal that you're serious about meeting. On a waiting or confirmed date, tap the left heart to gift your match extra credits. Your match sees the gift right away – but receives it only when you meet and close the date by swapping your HoM codes. So a gift gives them one more good reason to show up and ask you for your code at the table. If the date is cancelled in time or your match doesn't come, your gifted credits come back to you. <a href="how-it-works.html#gift">See how it works</a></div>
-    </div>
-  </div>
-
-  <div class="page-footer"><a class="pf-link" href="privacy.html">Privacy Policy</a> · <a class="pf-link" href="age-policy.html">Age Policy</a><br>© 2026 HeartOnMe. All Rights Reserved.</div>
-
-  <script>
-    function toggleFaq(el) {
-      el.parentElement.classList.toggle('open');
-      el.querySelector('.faq-toggle').textContent = el.parentElement.classList.contains('open') ? '×' : '+';
-    }
-  </script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a0e4f">
 <script>
-  (function(){
-    var nav=document.querySelector('.navbar'),btn=nav&&nav.querySelector('.w-nav-button');
-    if(!btn)return;
-    btn.setAttribute('role','button');btn.setAttribute('tabindex','0');btn.setAttribute('aria-label','Menu');
-    function t(){var o=nav.classList.toggle('nav-open');btn.setAttribute('aria-expanded',o);}
-    btn.addEventListener('click',t);
-    btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
-  })();
+(function(){var d=document.documentElement;
+if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' hom-anim';}})();
 </script>
+<title>Help | HeartOnMe</title>
+<meta name="description" content="Frequently asked questions about HeartOnMe: credits, voice prompts, matching, safety, AI chat help and VIP.">
+<link rel="canonical" href="https://heartonme.com/help.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeartOnMe">
+<meta property="og:title" content="Help | HeartOnMe">
+<meta property="og:description" content="Frequently asked questions about HeartOnMe: credits, voice prompts, matching, safety, AI chat help and VIP.">
+<meta property="og:url" content="https://heartonme.com/help.html">
+<meta property="og:image" content="https://heartonme.com/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/heart.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/heart.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://heartonme.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://heartonme.com/help.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is HeartOnMe free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, everything is free. Your new account starts with 3 date credits: creating a date uses 1 credit, and you can gift your match extra credits. When you meet and close the date with your HoM codes, you receive everything your match put into the date. Every closed date gives you 1 week of VIP, and every 2nd closed date a bonus credit. How rewards work"}},{"@type":"Question","name":"Why does every profile have a voice prompt?","acceptedAnswer":{"@type":"Answer","text":"Recording a voice prompt is part of signing up. You choose a question, such as &ldquo;My perfect Sunday&hellip;&rdquo;, and answer it in up to 15 seconds. Hearing someone&rsquo;s voice shows their personality better than text and makes fake profiles harder. You can listen back before saving, and replace your answer any time in My profile &rarr; Voice prompt. Allow microphone access when the app asks."}},{"@type":"Question","name":"How does the matchmaking algorithm work?","acceptedAnswer":{"@type":"Answer","text":"Our algorithm considers your preferences, interests, and interactions to suggest matches who share your values."}},{"@type":"Question","name":"How does the app ensure privacy and safety?","acceptedAnswer":{"@type":"Answer","text":"Your ratings are private &ndash; your match sees them only after you match. Every profile has a phone-verified account and a voice prompt, profile photos must show a face, and you can block, unmatch or report anyone in the Safety Center. Dates take place in public caf&eacute;s, bars or restaurants."}},{"@type":"Question","name":"Can I use the app internationally?","acceptedAnswer":{"@type":"Answer","text":"You can sign up with a phone number from any EU country or T&uuml;rkiye. The app is available in English, German and Turkish."}},{"@type":"Question","name":"How do I report inappropriate behavior?","acceptedAnswer":{"@type":"Answer","text":"We take safety seriously &mdash; simply report any inappropriate behavior through the app, and our team will address it promptly."}},{"@type":"Question","name":"How can AI help me in the chat?","acceptedAnswer":{"@type":"Answer","text":"In the chat, tap the golden &#10022; AI reply button: the AI reads your conversation and writes four replies that answer what your match just said, in your language. Above the replies you can choose a style &ndash; Mixed (one of each), Playful, Warm, Flirty, Romantic, Short or Curious &ndash; and tap New AI suggestions for four more in that style. New ones are added on top and the earlier ones stay, so you can choose from all of them; your style is remembered. Pick one of the Quick messages and the button changes to &#10022; AI rewrite: the AI rewrites that message in four styles, so it sounds more like you. AI suggestions are marked with a purple AI badge, and nothing is sent until you choose one. Basic members get 5 suggestion rounds a day, VIP members 20. See how it works"}},{"@type":"Question","name":"How do I see who liked me?","acceptedAnswer":{"@type":"Answer","text":"When someone likes you before you&rsquo;ve liked them, a card &ldquo;&hellip; people liked you&rdquo; appears at the top of Matches, and the Matches tab shows a red dot. Tap the card to see them one at a time; swipe or tap &lsaquo; &rsaquo; to go to the next. VIP members see each person&rsquo;s photo, name, age and city: rate all 3 (Appearance, Personality, Lifestyle) like in Discover and tap &hearts; for an instant match, or &#10005; if they&rsquo;re not for you. Tap the photo for the full profile. Basic members see how many people liked them and the first 4 as blurred photos; if you like one of them in Discover, it&rsquo;s a match. Every date you close with HoM codes gives you 1 week of VIP. See how it works"}},{"@type":"Question","name":"Which notifications will I get?","acceptedAnswer":{"@type":"Answer","text":"All members get notifications for new messages, new matches, a date created for you, a date cancelled by your match and &ldquo;Someone liked you&rdquo; (at most once a day, never between 22:00 and 8:00). VIP members also see the person&rsquo;s name in the &ldquo;liked you&rdquo; notification and get one when a match unmatches them. You can turn each notification on or off in Settings &rarr; Notifications. On Android, allow notifications for HeartOnMe; in the web app, switch on &ldquo;Notifications in this browser&rdquo;."}},{"@type":"Question","name":"Why should I give credits to my match?","acceptedAnswer":{"@type":"Answer","text":"Giving credits is a friendly signal that you&rsquo;re serious about meeting. On a waiting or confirmed date, tap the left heart to gift your match extra credits. Your match sees the gift right away &ndash; but receives it only when you meet and close the date by swapping your HoM codes. So a gift gives them one more good reason to show up and ask you for your code at the table. If the date is cancelled in time or your match doesn&rsquo;t come, your gifted credits come back to you. See how it works"}}]}</script>
+</head>
+<body id="top">
+<a class="hom-skip" href="#main">Skip to content</a>
+
+<header class="hom-header">
+  <div class="hom-header__inner">
+    <a class="hom-brand" href="index.html" aria-label="HeartOnMe home">
+      <img src="assets/heart.png" alt="" width="30" height="30">
+      <span>Heart<em>On</em>Me</span>
+    </a>
+
+    <button class="hom-burger" type="button" aria-expanded="false" aria-controls="hom-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="hom-nav" id="hom-nav" aria-label="Main">
+      <ul>
+                <li>
+          <a href="index.html">Home</a>
+        </li>
+                <li>
+          <a href="web-app.html">Web App</a>
+        </li>
+                <li>
+          <a href="how-it-works.html">How it works</a>
+        </li>
+                <li>
+          <a href="about.html">About</a>
+        </li>
+                <li>
+          <a href="contact.html">Contact</a>
+        </li>
+                <li>
+          <a href="help.html" aria-current="page">Help</a>
+        </li>
+                <li>
+          <a href="age-policy.html">Age Policy</a>
+        </li>
+              </ul>
+      <a class="hom-btn hom-btn--purple hom-nav__cta" href="https://heartonme.com/app/">Join now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hom-pagehero hom-pagehero--photo">
+  <div class="hom-brushes" aria-hidden="true">
+  <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <path id="hom-brush-heart" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
+    </defs>
+    <use href="#hom-brush-heart" fill="#a855f7" fill-opacity=".34"
+         transform="translate(96 44) rotate(-13) scale(4.5)"/>
+    <use href="#hom-brush-heart" fill="#c084fc" fill-opacity=".26"
+         transform="translate(548 -26) rotate(9) scale(5.3)"/>
+    <use href="#hom-brush-heart" fill="#ddd6fe" fill-opacity=".22"
+         transform="translate(980 18) rotate(-7) scale(4.9)"/>
+  </svg>
+</div>
+  <div class="hom-heromedia" aria-hidden="true"><img src="assets/img/step-discover.jpg" alt="" loading="eager" fetchpriority="high" decoding="async"></div>
+  <div class="hom-wrap">
+    <p class="hom-eyebrow hom-eyebrow--light"><span class="hom-dot"></span>HELP CENTRE</p>
+    <h1 class="hom-pagehero__title">Frequently Asked <span class="hom-mark">Questions</span></h1>
+    <p class="hom-pagehero__lead">Everything about credits, voice prompts, matching, safety and VIP – in one place.</p>
+  </div>
+  <div class="hom-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
+    <path fill="#dcc6fb" fill-opacity=".55" d="M0 58c180 62 352-34 540 6s286 84 486 46 274-66 414-92v122H0Z"/>
+    <path fill="#efe4ff" fill-opacity=".85" d="M0 78c190 56 356-28 548 10s290 78 496 40 258-58 396-80v92H0Z"/>
+    <path fill="#ffffff" d="M0 100c200 50 368-20 566 14s296 66 500 30 236-46 374-64v60H0Z"/>
+  </svg>
+</div>
+</section>
+<section class="hom-section">
+  <div class="hom-wrap hom-wrap--narrow">
+    <div class="hom-faq"><details class="hom-faq__item">
+  <summary><span>Is HeartOnMe free to use?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>Yes, everything is free. Your new account starts with 3 date credits: creating a date uses 1 credit, and you can gift your match extra credits. When you meet and close the date with your HoM codes, you receive everything your match put into the date. Every closed date gives you 1 week of VIP, and every 2nd closed date a bonus credit. <a class="hom-textlink" href="how-it-works.html#rewards">How rewards work</a></p></div>
+</details><details class="hom-faq__item">
+  <summary><span>Why does every profile have a voice prompt?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>Recording a voice prompt is part of signing up. You choose a question, such as &ldquo;My perfect Sunday&hellip;&rdquo;, and answer it in up to 15 seconds. Hearing someone&rsquo;s voice shows their personality better than text and makes fake profiles harder. You can listen back before saving, and replace your answer any time in <b>My profile &rarr; Voice prompt</b>. Allow microphone access when the app asks.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>How does the matchmaking algorithm work?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>Our algorithm considers your preferences, interests, and interactions to suggest matches who share your values.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>How does the app ensure privacy and safety?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>Your ratings are private &ndash; your match sees them only after you match. Every profile has a phone-verified account and a voice prompt, profile photos must show a face, and you can block, unmatch or report anyone in the Safety Center. Dates take place in public caf&eacute;s, bars or restaurants.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>Can I use the app internationally?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>You can sign up with a phone number from any EU country or T&uuml;rkiye. The app is available in English, German and Turkish.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>How do I report inappropriate behavior?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>We take safety seriously &mdash; simply report any inappropriate behavior through the app, and our team will address it promptly.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>How can AI help me in the chat?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>In the chat, tap the golden &#10022; <b>AI reply</b> button: the AI reads your conversation and writes four replies that answer what your match just said, in your language. Above the replies you can choose a style &ndash; Mixed (one of each), Playful, Warm, Flirty, Romantic, Short or Curious &ndash; and tap <b>New AI suggestions</b> for four more in that style. New ones are added on top and the earlier ones stay, so you can choose from all of them; your style is remembered. Pick one of the Quick messages and the button changes to <b>&#10022; AI rewrite</b>: the AI rewrites that message in four styles, so it sounds more like you. AI suggestions are marked with a purple <b>AI</b> badge, and nothing is sent until you choose one. Basic members get 5 suggestion rounds a day, VIP members 20. <a class="hom-textlink" href="how-it-works.html#ai-chat">See how it works</a></p></div>
+</details><details class="hom-faq__item">
+  <summary><span>How do I see who liked me?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>When someone likes you before you&rsquo;ve liked them, a card &ldquo;&hellip; people liked you&rdquo; appears at the top of <b>Matches</b>, and the Matches tab shows a red dot. Tap the card to see them <b>one at a time</b>; swipe or tap &lsaquo; &rsaquo; to go to the next. VIP members see each person&rsquo;s photo, name, age and city: rate all 3 (Appearance, Personality, Lifestyle) like in Discover and tap &hearts; for an instant match, or &#10005; if they&rsquo;re not for you. Tap the photo for the full profile. Basic members see how many people liked them and the first 4 as blurred photos; if you like one of them in Discover, it&rsquo;s a match. Every date you close with HoM codes gives you 1 week of VIP. <a class="hom-textlink" href="how-it-works.html#rewards">See how it works</a></p></div>
+</details><details class="hom-faq__item">
+  <summary><span>Which notifications will I get?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>All members get notifications for <b>new messages</b>, <b>new matches</b>, <b>a date created for you</b>, <b>a date cancelled by your match</b> and <b>&ldquo;Someone liked you&rdquo;</b> (at most once a day, never between 22:00 and 8:00). VIP members also see the person&rsquo;s name in the &ldquo;liked you&rdquo; notification and get one when a match unmatches them. You can turn each notification on or off in <b>Settings &rarr; Notifications</b>. On Android, allow notifications for HeartOnMe; in the web app, switch on &ldquo;Notifications in this browser&rdquo;.</p></div>
+</details><details class="hom-faq__item">
+  <summary><span>Why should I give credits to my match?</span><i aria-hidden="true"></i></summary>
+  <div class="hom-faq__body"><p>Giving credits is a friendly signal that you&rsquo;re serious about meeting. On a waiting or confirmed date, tap the left heart to gift your match extra credits. Your match sees the gift right away &ndash; but receives it only when you meet and close the date by swapping your HoM codes. So a gift gives them one more good reason to show up and ask you for your code at the table. If the date is cancelled in time or your match doesn&rsquo;t come, your gifted credits come back to you. <a class="hom-textlink" href="how-it-works.html#gift">See how it works</a></p></div>
+</details></div>
+    <p class="hom-prose__after">
+      Something else on your mind?
+      <a class="hom-textlink" href="contact.html">Contact us <span aria-hidden="true">&rarr;</span></a>
+    </p>
+  </div>
+</section>
+
+<section class="hom-ctaband">
+  <div class="hom-ctaband__art" aria-hidden="true">
+    <svg viewBox="0 0 620 300" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g fill="none" stroke="#cbaaff" stroke-opacity=".42" stroke-width="2.2" stroke-linejoin="round">
+        <path transform="translate(84 44) rotate(-6) scale(2.05)" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
+        <path transform="translate(236 18) rotate(4) scale(2.55)" d="M50 90C10 60 0 35 0 22 0 8 11 0 23 0c10 0 21 6 27 16C56 6 67 0 77 0c12 0 23 8 23 22 0 13-10 38-50 68Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hom-wrap hom-ctaband__inner">
+    <div>
+      <p class="hom-eyebrow hom-eyebrow--light">STILL CURIOUS</p>
+      <h2>See every step, <span class="hom-mark">in detail.</span></h2>
+      <p>From first look to closed date - the whole path explained.</p>
+    </div>
+    <a class="hom-btn hom-btn--gold" href="how-it-works.html">How it works <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="hom-footer">
+  <div class="hom-wrap hom-footer__top">
+    <div class="hom-footer__brand">
+      <a class="hom-brand hom-brand--light" href="index.html">
+        <img src="assets/heart.png" alt="" width="28" height="28">
+        <span>Heart<em>On</em>Me</span>
+      </a>
+      <p>From first heart to first date.</p>
+    </div>
+
+    <nav class="hom-footer__nav" aria-label="Footer">
+            <a href="index.html">Home</a>
+            <a href="web-app.html">Web App</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="help.html">Help</a>
+            <a href="age-policy.html">Age Policy</a>
+          </nav>
+
+    <a class="hom-totop" href="#top" aria-label="Back to top"><span aria-hidden="true">&#8593;</span></a>
+  </div>
+
+  <div class="hom-wrap hom-footer__bottom">
+    <p>&copy; 2026 HeartOnMe. All Rights Reserved.</p>
+    <p class="hom-footer__legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="age-policy.html">Age Policy</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
 </body>
 </html>
