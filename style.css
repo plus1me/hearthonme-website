@@ -669,8 +669,8 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
   animation:hom-card-in .8s var(--ease-out) 1.05s forwards;
 }
 @keyframes hom-card-in{
-  from{opacity:0;transform:translateY(26px) rotate(calc(var(--tilt,0deg) - 4deg))}
-  to{opacity:1;transform:rotate(var(--tilt,0deg))}
+  from{opacity:0;transform:var(--card3d,) translateY(26px) rotate(calc(var(--tilt,0deg) - 4deg))}
+  to{opacity:1;transform:var(--card3d,) rotate(var(--tilt,0deg))}
 }
 
 /* ---------- pills pop in one after another ---------- */
@@ -861,7 +861,7 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
 }
 
 /* 3. the dark Coffee date card sits tilted over the photo, as in the design */
-.hom-datecard{--tilt:-4deg;transform:rotate(var(--tilt));right:-2%;bottom:-4%}
+.hom-datecard{--tilt:-4deg;transform:var(--card3d,) rotate(var(--tilt));right:-2%;bottom:-4%}
 
 /* ---------- 4. waves behind the gold VIP strip ---------- */
 /* no overflow:hidden here - .hom-vip is pulled up by -54px and would be clipped */
@@ -1031,4 +1031,120 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
    instead, which both moves it right and lets the whole frame fit. */
 @media (max-width:1024px){
   .hom-hero .hom-photo--blob-hero{width:100%;margin-left:0}
+}
+
+/* ==========================================================================
+   FIRST SCREEN - the VIP strip (and its live counter) is visible on load.
+   Desktop: the hero is sized from the window height instead of the width,
+   so header + hero + VIP strip fit in one screen, from 1280x600 upwards.
+   ========================================================================== */
+@media (min-width:1025px){
+  .hom-hero{padding:clamp(18px,4vh,56px) 0 clamp(56px,10vh,120px)}
+  .hom-hero>.hom-wave svg{height:clamp(44px,8vh,104px)}
+  .hom-hero__copy h1{font-size:clamp(40px,min(5.6vw,8.4vh),74px);margin-bottom:clamp(10px,2.2vh,22px)}
+  .hom-hero__lead{font-size:clamp(16px,min(1.5vw,2.6vh),19.5px);max-width:min(42ch,85%);margin-bottom:clamp(14px,3vh,30px)}
+  .hom-hero__actions{margin-bottom:clamp(12px,2.6vh,28px)}
+  .hom-hero .hom-btn--lg{padding:clamp(14px,2.3vh,19px) 30px}
+  /* the labels wrap before they reach the photo, and slim down on short screens */
+  .hom-pills{max-width:min(100%,30rem);gap:clamp(6px,1.2vh,10px)}
+  .hom-pills li{padding:clamp(8px,1.4vh,11px) 15px}
+  /* the photo takes its height from the window; object-fit keeps it uncropped-looking */
+  /* whole photo, never cropped: the frame keeps the photo's own 3:2 shape.
+     Its height still comes from the window (so the VIP strip stays on the first
+     screen) and the width follows; it stays aligned to the right edge. */
+  /* The photo is also moved left, just far enough that the Coffee date card
+     (310px, hanging 6% past the column) starts right of the man's coffee
+     cup (73% across the photo). It never moves further left than -25%, the
+     edge it always had next to the text, nor right of the column. */
+  .hom-hero .hom-photo--blob-hero{
+    --hw:min(100%, calc(clamp(280px,calc(100vh - 300px),600px) * 1.5));
+    aspect-ratio:3/2;height:auto;width:var(--hw);
+    margin-left:clamp(-25%, calc(106% - 330px - var(--hw) * .73), calc(100% - var(--hw)))}
+  .hom-vip-wrap{padding-top:0}
+  .hom-vip{margin-top:clamp(8px,1.6vh,16px);padding-block:clamp(12px,2vh,20px)}
+}
+
+/* Tablet and phone: the hero stacks copy above the photo and is far taller
+   than the screen, so the VIP strip moves up to sit right under the header,
+   like an announcement bar. Only the home page has .hom-vip-wrap. */
+@media (max-width:1024px){
+  .is-home main{display:flex;flex-direction:column}
+  .is-home .hom-vip-wrap{order:-1;padding:12px 0;background:var(--purple-50)}
+  .is-home .hom-vip-wrap>.hom-wave{display:none}
+  .is-home .hom-vip{margin-top:0;padding:12px 16px;gap:10px 14px}
+  .is-home .hom-vip__text{font-size:clamp(15px,2.4vw,19px);flex:1 1 200px}
+  .is-home .hom-vip__meter{padding-top:10px}
+  /* the hero wave now meets the story section, so start that in white */
+  .is-home .hom-story-wrap{background:linear-gradient(180deg,#fff,var(--purple-50) 18%,#fff 60%)}
+}
+
+/* ---------- Coffee date card: lower, so the man in the photo shows, and 3D ----------
+   It hangs further below the photo (into the hero's bottom padding, still above
+   the VIP strip), tilts back in perspective and gets a golden edge and glow. */
+.hom-datecard{
+  --card3d:perspective(900px) rotateX(10deg) rotateY(-16deg);
+  border-color:rgba(251,191,36,.55);
+  background:linear-gradient(160deg,rgba(44,30,66,.97),rgba(20,13,33,.97));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    1px 2px 0 #c58a14,
+    2px 4px 0 #a8730f,
+    3px 6px 0 #8a5d0b,
+    4px 8px 0 #6d4808,
+    0 0 26px rgba(251,191,36,.45),
+    10px 26px 44px rgba(20,8,40,.55);
+}
+@media (min-width:1025px){
+  .hom-datecard{right:-6%;bottom:calc(-1 * clamp(34px,7vh,90px))}
+}
+@media (max-width:1024px){
+  .hom-datecard{--card3d:translateZ(0)}
+}
+
+/* hero photo on every screen: the frame matches hero-couple.jpg (1536x1024,
+   3:2), so object-fit:cover has nothing to cut off */
+.hom-hero .hom-photo--blob-hero{aspect-ratio:3/2}
+
+/* ==========================================================================
+   SECOND SCREEN - "How a heart becomes a date." down to the 3-step date card
+   is one idea, so on desktop the whole block fits in one screen. As on the
+   first screen, sizes follow the window height; photos keep their 4:5 shape.
+   ========================================================================== */
+@media (min-width:1025px){
+  .hom-story-wrap{padding-top:clamp(24px,5vh,70px)}
+  .hom-bighead{font-size:clamp(30px,min(4.6vw,5.8vh),60px);margin-bottom:clamp(10px,2vh,62px)}
+
+  /* Photo on the left across two rows, text top right, card in the second row.
+     The card therefore always starts right under the text (it can never cover
+     it) and overlaps the lower part of the photo, as in the design. The photo
+     column follows the (smaller) photo, so the text gets the rest. */
+  .hom-story{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;
+    padding-bottom:0;gap:clamp(8px,1.2vh,18px) clamp(14px,2vw,30px)}
+  .hom-story .hom-photo{--ph:clamp(170px,34vh,320px);height:var(--ph);width:min(100%,calc(var(--ph) * .8));aspect-ratio:auto;
+    grid-row:1 / 3;grid-column:1}
+  .hom-story__copy{grid-row:1;grid-column:2}
+  .hom-story .hom-card{position:relative;left:auto;bottom:auto;grid-row:2;grid-column:1 / -1;
+    align-self:end;justify-self:start;margin:5px 0 0 3%;width:min(94%,520px)}
+  .hom-story__copy{padding-top:clamp(4px,1.4vh,26px)}
+  .hom-story__copy h3{font-size:clamp(20px,min(2.5vw,3.9vh),31px);margin-bottom:clamp(8px,1.6vh,14px)}
+  .hom-story__copy p{font-size:clamp(14px,2.3vh,15.5px);line-height:1.55}
+
+  .hom-story .hom-card{padding:clamp(10px,1.7vh,22px) clamp(14px,1.8vw,24px);font-size:clamp(12.5px,2vh,14.5px)}
+  .hom-story .hom-card__label{margin-bottom:clamp(6px,1.3vh,12px)}
+  .hom-story .hom-card__bubble{padding:clamp(7px,1.1vh,13px) 14px;margin-bottom:clamp(6px,1.1vh,14px)}
+  .hom-story .hom-card__ai{padding:clamp(6px,1vh,12px) 13px;margin-bottom:clamp(5px,.8vh,10px)}
+  .hom-story .hom-card--hearts .hom-card__label{margin-bottom:clamp(8px,1.6vh,16px)}
+  /* The heart line spans the window and its heart loop starts at about 88% of
+     the width. The hearts card is right-aligned and kept ~28px left of that
+     point (the wrap's right edge is 50vw + half its width), so the loop is
+     always fully visible; 470px keeps it clear of the chat card on its left. */
+  .hom-story .hom-card--hearts{justify-self:end;width:min(100%,470px);
+    margin-right:max(0px, calc(50vw + min(var(--wrap),92vw) / 2 - 88vw + 28px))}
+
+  .hom-steps-wrap{padding-top:clamp(4px,.8vh,24px)}
+  .hom-steps{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);padding:clamp(14px,2.4vh,42px) clamp(20px,3vw,42px)}
+  .hom-steps__intro h2{font-size:clamp(22px,min(3vw,4.6vh),38px);margin-bottom:clamp(6px,1.2vh,12px)}
+  .hom-steps__intro p{font-size:clamp(13.5px,2.3vh,15px)}
+  .hom-steptile{padding:clamp(9px,1.6vh,18px) 10px}
+  .hom-steps__list p{margin-top:clamp(5px,1vh,12px)}
 }
