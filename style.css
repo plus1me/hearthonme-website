@@ -1148,3 +1148,45 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
   .hom-steptile{padding:clamp(9px,1.6vh,18px) 10px}
   .hom-steps__list p{margin-top:clamp(5px,1vh,12px)}
 }
+
+/* ==========================================================================
+   WEB APP hero - the dinner photo is shown whole and clear in the right
+   column, framed like the home page photo, and the date card is a smaller,
+   tilted card on its bottom-right corner instead of covering the picture.
+   The tilt/size sit on .hom-webapp-card because the entrance animation
+   already sets the transform of .hom-datepanel-wrap.
+   ========================================================================== */
+.hom-webapp-media{position:relative}
+.hom-webapp-photo{aspect-ratio:3/2;width:100%;box-shadow:var(--shadow-lg);
+  border-radius:38px clamp(60px,9vw,150px) 38px clamp(60px,9vw,150px)}
+.hom-webapp-photo img{border-radius:inherit}
+/* The card's top edge sits 64px above the photo's bottom, so it only
+   overlaps the table corner and hangs below the picture. The hero content is
+   lifted above the wave (it would otherwise paint over the card) and the hero
+   gets extra bottom room so the card is never clipped. */
+.hom-webapp-card{position:absolute;right:-3%;top:calc(100% - 64px);width:340px;
+  transform:rotate(-3deg) scale(.76);transform-origin:100% 0}
+.hom-pagehero--split>.hom-wrap{z-index:3}
+/* Wide card: it stretches left under the photo (right edge unchanged) and
+   its two detail rows sit side by side, so it reads as a wide rectangle that
+   fills the space below the picture. 125% at scale .76 spans ~95% of the
+   photo's width; it overlaps the photo by only ~30px. */
+.hom-webapp-card{width:125%;top:calc(100% - 30px)}
+.hom-webapp-card .hom-datepanel{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.hom-webapp-card .hom-datepanel__head,
+.hom-webapp-card .hom-datepanel__place,
+.hom-webapp-card .hom-datepanel__note{grid-column:1 / -1}
+.hom-pagehero--split{padding-bottom:clamp(190px,14vw,210px)}
+@media (min-width:1440px){.hom-webapp-card{right:-7%}}
+@media (max-width:1024px){
+  .hom-webapp-media{max-width:620px}
+  .hom-webapp-card{right:-3%;transform:rotate(-2deg) scale(.7)}
+}
+@media (max-width:640px){
+  /* phones: the card sits under the photo, full size, so nothing is covered */
+  .hom-webapp-card{position:relative;right:auto;top:auto;width:auto;
+    margin-top:22px;transform:none}
+  /* full width already, so the detail rows stack again instead of squeezing */
+  .hom-webapp-card .hom-datepanel{display:block}
+  .hom-pagehero--split{padding-bottom:clamp(88px,8.2vw,118px)}
+}
