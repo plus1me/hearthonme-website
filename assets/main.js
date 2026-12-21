@@ -155,6 +155,7 @@
   var heroFollow = [
     ['.hom-hero__lead', 120],
     ['.hom-hero__actions', 220],
+    ['.hom-getapp', 300],
     ['.hom-hero__media', 60]
   ];
   heroFollow.forEach(function (pair) {

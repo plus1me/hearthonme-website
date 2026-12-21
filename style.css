@@ -652,6 +652,7 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
 /* hero supporting elements drift up behind the words */
 .hom-anim .hom-hero__lead,
 .hom-anim .hom-hero__actions,
+.hom-anim .hom-getapp,
 .hom-anim .hom-pills,
 .hom-anim .hom-hero__media{
   opacity:0;
@@ -806,6 +807,7 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
   .hom-anim .hom-hero__copy h1 .hom-word,
   .hom-anim .hom-hero__lead,
   .hom-anim .hom-hero__actions,
+  .hom-anim .hom-getapp,
   .hom-anim .hom-pills,
   .hom-anim .hom-pills li,
   .hom-anim .hom-hero__media,
@@ -1190,3 +1192,17 @@ address{font-style:normal;margin:0 0 1.1em;color:var(--ink-soft)}
   .hom-webapp-card .hom-datepanel{display:block}
   .hom-pagehero--split{padding-bottom:clamp(88px,8.2vw,118px)}
 }
+
+/* ---------- Google Play badge ---------- */
+.hom-playbadge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;
+  background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;line-height:1;
+  transition:transform .18s ease,box-shadow .18s ease}
+.hom-playbadge:hover{color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.hom-playbadge svg{width:24px;height:26px;flex:none}
+.hom-playbadge span{display:flex;flex-direction:column;gap:3px;text-align:left}
+.hom-playbadge small{font:600 10px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase}
+.hom-playbadge b{font:600 19px/1 var(--font-head);letter-spacing:-.01em}
+.hom-getapp{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:-10px 0 26px}
+.hom-getapp p{margin:0;font-size:14.5px;color:#ded0f3}
+.hom-ctaband__actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.hom-footer__brand .hom-playbadge{margin-top:18px}

@@ -33,4 +33,5 @@ Key ideas, in the site's own words:
 ## Optional
 
 - [Open the web app](https://heartonme.com/app/): the product itself, behind sign-in.
+- [Android app on Google Play](https://play.google.com/store/apps/details?id=com.heartonme.app): the same product as a native Android app.
 - [Sitemap](https://heartonme.com/sitemap.xml): machine-readable list of every page.
