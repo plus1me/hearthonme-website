@@ -8,8 +8,11 @@
 <script>
   (function () {
     var ua = navigator.userAgent || "";
-    var play = "https://play.google.com/store/apps/details?id=com.heartonme.app";
-    var web = "https://heartonme.com/app/";
+    var m = /[?&]src=([a-z0-9-]{1,30})/i.exec(location.search);
+    var src = m ? m[1].toLowerCase() : "direct";
+    var ref = "utm_source=qr-card&utm_medium=print&utm_campaign=" + src;
+    var play = "https://play.google.com/store/apps/details?id=com.heartonme.app&referrer=" + encodeURIComponent(ref);
+    var web = "https://heartonme.com/app/?ref=" + src;
     window.location.replace(/android/i.test(ua) ? play : web);
   })();
 </script>
