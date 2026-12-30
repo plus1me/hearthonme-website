@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get HeartOnMe</title>
+<meta name="robots" content="noindex">
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var play = "https://play.google.com/store/apps/details?id=com.heartonme.app";
+    var web = "https://heartonme.com/app/";
+    window.location.replace(/android/i.test(ua) ? play : web);
+  })();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: Inter, system-ui, sans-serif; background: #F6F6FB; color: #1B1D2A; text-align: center; }
+  a { color: #5F54B0; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1 style="font-size: 22px;">Opening HeartOnMe…</h1>
+  <p><a href="https://play.google.com/store/apps/details?id=com.heartonme.app">Android: Google Play</a></p>
+  <p><a href="https://heartonme.com/app/">iPhone and computer: web app</a></p>
+</main>
+</body>
+</html>
