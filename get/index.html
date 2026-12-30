@@ -13,7 +13,14 @@
     var ref = "utm_source=qr-card&utm_medium=print&utm_campaign=" + src;
     var play = "https://play.google.com/store/apps/details?id=com.heartonme.app&referrer=" + encodeURIComponent(ref);
     var web = "https://heartonme.com/app/?ref=" + src;
-    window.location.replace(/android/i.test(ua) ? play : web);
+    var isAndroid = /android/i.test(ua);
+    var count = "https://us-central1-heartonme-ce5bf.cloudfunctions.net/qrScan?src=" + src + "&p=" + (isAndroid ? "android" : "web");
+    var go = function () { window.location.replace(isAndroid ? play : web); };
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(count)) { go(); return; }
+      fetch(count, { mode: "no-cors", keepalive: true }).finally(go);
+      setTimeout(go, 800);
+    } catch (e) { go(); }
   })();
 </script>
 <style>
