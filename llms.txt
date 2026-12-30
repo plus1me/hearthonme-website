@@ -1,23 +1,38 @@
 # HeartOnMe
 
-> A dating app for adults who actually want to meet in person. You send a heart
-> to say hello, AI helps you talk, then you agree a place and a time, meet, and
-> close the date by swapping codes — which is how you get your hearts back.
+> A dating app for adults who want real dates, not endless chatting. You match,
+> plan your first date in a public place – a café, bar or restaurant – meet in
+> person, and close the date by swapping HoM codes, which is how you get your
+> hearts back.
 
-HeartOnMe is built around meeting face to face rather than endless chatting.
-Hearts are the currency: sending one costs a heart, and confirming that you met
-returns it, plus every heart your match spent on you. The web app runs in the
-browser on a phone or a computer; there is also an Android app. Members must be
-18 or over.
+HeartOnMe is built around meeting face to face. Hearts (credits) are the
+currency: creating a date costs one, and closing the date in person returns it,
+plus every heart your match put into the date. The web app runs in the browser
+on a phone or a computer; there is also an Android app on Google Play. Members
+must be 18 or over. HeartOnMe is made in Berlin by Plus1me UG.
 
 Key ideas, in the site's own words:
 
-- **Hearts** — send one to say hello. You get it back when the date is confirmed.
-- **AI chat help** — suggested replies and 15-second voice answers, so the first
-  message is not the hard part.
-- **HoM code** — an 8-digit code each person holds. Swapping codes at the table
+- **First date in a public place** — pick a café, bar or restaurant on the map,
+  suggest a day and time at least 24 hours ahead; your match accepts in one tap.
+- **Hearts** — creating a date costs 1 heart; your match can gift more to show
+  interest. Close the date in person and you get everything they put in.
+- **Voice answer** — every profile has photos and a 15-second voice answer, so
+  you hear someone before you meet.
+- **Three ratings** — before liking someone you rate Appearance, Personality and
+  Lifestyle from 1 to 10; after a match you see each other's scores.
+- **AI chat help** — suggested replies in styles such as playful, warm, flirty,
+  romantic, short or curious. Nothing is sent without your tap.
+- **HoM code** — a 9-digit code each person holds. Swapping codes at the table
   is what closes a date.
-- **VIP** — a paid tier; a closed date also earns a week of it.
+- **Fair and safe** — if your match doesn't come, tap Not Attend at the place
+  and your hearts come back; no-shows lower a member's trust score.
+- **Rewards** — every closed date adds 1 week of VIP, and every 2nd closed date
+  gives 1 extra heart.
+- **VIP** — a paid tier: see who liked you and get more AI suggestions per day.
+
+Also available in German at https://heartonme.de and in Turkish at
+https://heartonme.com.tr.
 
 ## Pages
 
